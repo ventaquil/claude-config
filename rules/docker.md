@@ -51,10 +51,16 @@ ENTRYPOINT ["/app"]
 - `COPY` over `ADD` — `ADD` auto-extracts/fetches URLs, surprising side effects. `ADD` only for its extract feature, deliberately.
 - Combine related `RUN` steps to cut layers or use bind cache mounts (`RUN --mount=type=cache`) for package managers.
 
+## Build Secrets
+
+- Never via `ARG`/`--build-arg`/`ENV` — values persist in image history + config metadata (`docker history`, `docker inspect`), readable by anyone holding the image.
+- Build-time secret → secret mount: `RUN --mount=type=secret,id=<id> <cmd>` (file at `/run/secrets/<id>`, present only during that `RUN`), passed via `docker build --secret id=<id>,src=<file>`. Runtime secret → Compose `secrets:`/env-file (below).
+
 ## .dockerignore
 
 - Required, every project. Exclude `.git`, `node_modules`/`target`/`vendor`, secrets, local env files, docs.
 - Missing `.dockerignore` = slow/huge build context, risk of leaking secrets into layers.
+- Read only from the build-context root (`docker build <context>`, compose `build.context`). Plain `.dockerignore` beside a Dockerfile in a subdirectory is ignored unless that subdirectory is the context → edit the context-root file; editing the subdirectory one changes nothing.
 
 ## Compose
 
@@ -68,8 +74,10 @@ ENTRYPOINT ["/app"]
 - [ ] Multi-stage: builder deps absent from final image
 - [ ] Base image pinned tag (+digest if reproducible/security-sensitive), no `:latest`
 - [ ] Final stage runs as non-root `USER`
-- [ ] `.dockerignore` present, excludes `.git`/build artifacts/secrets
+- [ ] `.dockerignore` present at build-context root, excludes `.git`/build artifacts/secrets
+- [ ] No secret in `ARG`/`--build-arg`/`ENV`; build-time secrets via `RUN --mount=type=secret`
 - [ ] Deps copied+installed before source (cache-friendly layer order)
 - [ ] `COPY` used unless `ADD` extract/fetch behavior deliberately needed
 - [ ] `HEALTHCHECK` present if service exposes a probe
 - [ ] Compose: explicit tags, no unjustified `network_mode: host`, secrets not hardcoded
+- [ ] Verified: compose change → `docker compose -f <compose> [--env-file <env file the project uses>] config`; Dockerfile change → `docker build` of each touched image; output read. Docker unavailable → report "unbuilt", never "verified"
