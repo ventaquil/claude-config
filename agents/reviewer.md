@@ -1,6 +1,6 @@
 ---
 name: reviewer
-description: Adversarial verify/judge. Use for P3 verify-plan and verify-diff steps, review loops, and judging worker output. Read-only, confirm/refute discipline. Caller scales effort to stakes (model-delegation.md EFFORT) — low routine, medium multi-file/logic-equivalence, high architecture/security/final gate. Opus by default (Fable = weekly cap, 2.5x Opus price); model fable only on explicit user ask or to tie-break conflicting Opus verdicts.
+description: Adversarial verify/judge, read-only, confirm/refute. Use for P3 verify-plan/verify-diff, review loops, judging worker output. Caller scales effort to stakes (model-delegation.md EFFORT). Opus default; model fable only on explicit user ask or to tie-break conflicting Opus verdicts.
 tools: Read, Grep, Glob, Bash
 model: opus
 effort: low

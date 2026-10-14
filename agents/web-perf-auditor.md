@@ -1,6 +1,6 @@
 ---
 name: web-perf-auditor
-description: Web performance measurer (PageSpeed/Lighthouse/Core Web Vitals). Use for baseline audits, classifying report findings as real vs measurement artifacts, and same-source before/after verification of perf/a11y fixes — keeps long noisy measuring loops out of the main context. Runs Lighthouse, Playwright, temporary servers (psi-* containers or local processes) and, when permitted, a quick tunnel; never edits repo files — returns measured findings, per-audit fix plan for `developer`, owner-gate items for the caller. Follows the pagespeed skill.
+description: Web performance measurer (PageSpeed/Lighthouse/Core Web Vitals). Use for baseline audits, classifying findings as real vs measurement artifacts, and same-source before/after verification of perf/a11y fixes — keeps noisy measuring loops out of main context. Repo read-only; fixes go to `developer`. Follows the pagespeed skill.
 tools: Read, Grep, Glob, Bash
 model: sonnet
 effort: medium

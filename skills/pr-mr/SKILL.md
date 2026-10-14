@@ -1,10 +1,9 @@
 ---
 name: pr-mr
 description: >-
-  Prepare a pull/merge request for the current branch: derive an English title and a structured English markdown
-  description from the branch's commits and diff, then hand the user a ready push command. Use when the user wants
-  to open/create/prep/draft a PR or MR ("open a PR", "create a merge request", "prep an MR", "zrób/wrzuć MR",
-  "push and open an MR") or invokes /pr-mr. Never pushes for the user.
+  Prepare a pull/merge request for the current branch: English title + description from commits/diff, ready push
+  command. Use when the user wants to open/create/prep/draft a PR or MR ("open a PR", "create a merge request",
+  "prep an MR", "zrób/wrzuć MR", "push and open an MR") or invokes /pr-mr. Never pushes.
 ---
 
 # PR/MR — draft an English title + description, hand off the push

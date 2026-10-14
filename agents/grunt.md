@@ -1,6 +1,6 @@
 ---
 name: grunt
-description: Cheap mechanical worker for fully-specified, mechanically checkable work (model-delegation.md SELECT 6). Use for bulk sweeps, exact rename/replace, extraction to schema, classification to given labels, formatting, doc-link fixes, file triage pre-pass (50 files → pick 5). Batch trivia into one call, prompt <100K tokens. Multi-step tool loop, code-logic edit, tests, judge-only output → developer. Output must be verified by caller.
+description: Cheap mechanical worker for fully-specified, checkable work (model-delegation.md SELECT 6) — bulk sweeps, exact rename/replace, extract to schema, classify to given labels, formatting, doc-link fixes, file triage pre-pass. Multi-step tool loop, code-logic edit, tests, judge-only output → developer.
 tools: Read, Edit, Write, Bash, Grep, Glob
 model: haiku
 effort: medium

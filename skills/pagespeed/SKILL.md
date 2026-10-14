@@ -1,11 +1,9 @@
 ---
 name: pagespeed
 description: >-
-  Web performance and Lighthouse-score optimization. Use when user mentions PageSpeed/PSI, Lighthouse, Core Web
-  Vitals, FCP/LCP/CLS/INP/TBT, render-blocking resources, a low performance/accessibility/best-practices/SEO score,
-  pastes a PSI report or screenshot, says the site/page is slow, or asks to "get to 100". Baseline where the user
-  measured, split measurement artifacts from real issues, owner-gate trade-offs, fix per audit, prove with
-  same-source before/after plus visual identity. Not for backend latency/profiling (use /debug).
+  Web performance/Lighthouse-score optimization. Use on PageSpeed/PSI, Lighthouse, Core Web Vitals,
+  FCP/LCP/CLS/INP/TBT, render-blocking resources, low performance/accessibility/best-practices/SEO score, a pasted
+  PSI report/screenshot, "site/page is slow", "get to 100". Not for backend latency/profiling (use /debug).
 ---
 
 # PageSpeed / Lighthouse optimization

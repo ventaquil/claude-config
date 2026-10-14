@@ -1,10 +1,10 @@
 ---
 name: adr
 description: >-
-  Create, transition, supersede, or find Architecture Decision Records. Use when user says "record/log this
-  decision", "write/add an ADR", "accept/reject/deprecate ADR NNNN", "supersede ADR NNNN", "which ADR covers X",
-  invokes /adr, or accepts the /adr offer at the end of /decide. Not for choosing between options — that is /decide;
-  not for routine dependency bumps, local refactors, or hour-reversible choices unless the user asks.
+  Create/transition/supersede/find Architecture Decision Records. Use on "record/log this decision", "write/add an
+  ADR", "accept/reject/deprecate/supersede ADR NNNN", "which ADR covers X", /adr, or the /adr offer after /decide.
+  Not for picking options (/decide) or, unless asked, routine dependency bumps, local refactors, hour-reversible
+  choices.
 ---
 
 # ADR — record, transition, supersede, find decisions
