@@ -7,12 +7,12 @@ and a minimal statusline. Files map 1:1 to `~/.claude/`.
 
 | Path                    | Purpose                                                                                                                                                                                          |
 |-------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `CLAUDE.md`             | Global instructions entry point — imports `fable-mode.md` and `model-delegation.md` via `@`; points at `rules/`                                                                                  |
+| `CLAUDE.md`             | Global instructions entry point — imports only `fable-mode.md` via `@`; points at `rules/` and the on-demand skills                                                                              |
 | `fable-mode.md`         | Working discipline: evidence before acting, scope, verification, autonomy, communication                                                                                                         |
-| `model-delegation.md`   | Model selection and delegation patterns                                                                                                                                                          |
-| `rules/`                | Path-scoped rules, loaded only when a matching file is read                                                                                                                                      |
+| `model-delegation.md`   | Model selection and delegation patterns; loaded on demand through the `delegation` skill, not at startup                                                                                         |
+| `rules/`                | Path-scoped rules (language stacks, `ci-workflows.md`, `doc-formats.md`, ...), loaded only when a matching file is read                                                                          |
 | `agents/`               | Named subagents, one file per agent                                                                                                                                                              |
-| `skills/`               | Workflow skills, one directory per skill with a `SKILL.md` entry point                                                                                                                           |
+| `skills/`               | Workflow skills, one directory per skill with a `SKILL.md` entry point; `delegation` and `git-history` load the delegation and history-rewrite rules on demand                                   |
 | `statusline-command.sh` | Statusline: `ctx 30% \| session 23% (14:30) \| weekly 1% (Fri 09:00)` left (with reset times), `Opus 5.5 \| high` right-aligned (context + rate-limit usage, model, effort; ctx bold, rest dim)  |
 
 ## External skills

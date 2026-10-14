@@ -82,12 +82,4 @@ Top-tier-model work style; compensates faster-model shortcuts. Overrides default
 
 ## Workflow skills — invoke them, not just know about them
 
-Part of discipline, not garnish:
-
-- **/threat-or-treat-review** — default review vehicle for any review/audit ask; fan-out pattern in model-delegation.md SAVE EFFORT.
-- **/security-review** — before merging changes touching auth, secrets, network-facing input parsing, or infra-as-code.
-- **/debug** — moment bug/failure/regression investigation starts, before any fix.
-- **/decide** — design/library/architecture fork, or "A vs B": ≥2 viable options shaping later work. Emit verdict + rejected alternatives; never silently pick first.
-- **/unstick** — after 2–3 failed attempts at one fix, or edits cycling one idea.
-
-Built-ins where fit: /code-review after substantial diffs, /verify end-to-end (if listed, else /run; real browser/terminal, per Verification), /simplify after growth-by-iteration.
+Part of discipline, not garnish — invoke skills by their listed triggers: /threat-or-treat-review for any review/audit ask (fan-out per model-delegation.md SAVE EFFORT), /security-review before merging auth/secrets/network-input-parsing/IaC changes, /debug the moment bug/failure/regression investigation starts before any fix, /decide at design/library/architecture forks or A-vs-B (verdict + rejected alternatives, never silently pick first), /unstick after 2–3 failed attempts at one fix or edits cycling one idea. Built-ins where fit: /code-review after substantial diffs, /verify end-to-end (else /run; real browser/terminal per Verification), /simplify after growth-by-iteration.
