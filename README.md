@@ -13,7 +13,7 @@ and a minimal statusline. Files map 1:1 to `~/.claude/`.
 | `rules/`                | Path-scoped rules, loaded only when a matching file is read                                                                                                                                      |
 | `agents/`               | Named subagents, one file per agent                                                                                                                                                              |
 | `skills/`               | Workflow skills, one directory per skill with a `SKILL.md` entry point                                                                                                                           |
-| `statusline-command.sh` | Statusline: `ctx 30% \| session 23% \| weekly 1%` left, `Opus 5.5 \| high` right-aligned (context + rate-limit usage, model, effort; ctx bold, rest dim)                                         |
+| `statusline-command.sh` | Statusline: `ctx 30% \| session 23% (14:30) \| weekly 1% (Fri 09:00)` left (with reset times), `Opus 5.5 \| high` right-aligned (context + rate-limit usage, model, effort; ctx bold, rest dim)  |
 
 ## External skills
 
