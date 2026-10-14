@@ -16,7 +16,7 @@ Conventions for COMMITTED shell scripts (repo tooling, CI, hooks). Distinct from
 
 ## Bash baseline
 
-- Standard header, three lines: `#!/usr/bin/env bash`, `set -Eeuo pipefail`, one-line purpose comment (what + for whom).
+- Standard header (NEW scripts; existing → Editing existing scripts), three lines: `#!/usr/bin/env bash`, `set -Eeuo pipefail`, one-line purpose comment (what + for whom).
 - Shebang: not `/bin/bash` (path varies across systems/containers), not `sh` (loses arrays, `[[ ]]`, `local`, process substitution).
 - `-E` (errtrace) = ERR trap inherited by functions/subshells. Always on; harmless without a trap.
 - Shellcheck-clean: no unquoted expansions (`"$var"` not `$var`), arrays for lists (`files=(a b c)`, `"${files[@]}"`), `local` for function-scoped vars.
@@ -52,6 +52,12 @@ Conventions for COMMITTED shell scripts (repo tooling, CI, hooks). Distinct from
 - ERR trap = standard reporting: `trap 'error_handler "$?" "${LINENO}" "${BASH_COMMAND}"' ERR`; handler prints failed command, exit code, line to stderr. Reporting aid, not a second safety net — every exemption above applies to it.
 - SIGPIPE, per call site: `cmd | head -n 10 || { s=$?; [[ $s -eq 141 ]] || exit "$s"; }`. Never drop `pipefail` globally.
 
+## Editing existing scripts
+
+- Existing script handling errors per step (`cmd || handler`, `if [ $? -ne 0 ]`, `status=$?` then a test) → never add `set -e`/`-u`/`-o pipefail`, never swap in the strict header. Raise to the user instead: file + line of each per-step check + which effect below hits it. Migrate only on explicit ask.
+- Effects to cite: errexit exits before custom handlers/cleanup/retry run; commands with expected nonzero status (`grep` no match, `diff` differs, `test`/`[`) now abort; `-u` makes intentionally-unset optional vars fatal; errexit suppressed in `if`/`&&`/`||` contexts (table above) → some failures abort, others don't, inconsistent.
+- Per-environment / sibling copies of one script → apply the change to every copy, then `diff` the copies: only intended per-copy differences remain; any other hunk = missed or stray edit, fix before done.
+
 ## Quoting & expansion
 
 - `"${arr[@]}"` expands lists element-per-word. `"${arr[*]}"` joins on first char of `IFS` — only when that string is wanted; unquoted `${arr[*]}`/`${arr[@]}` never.
@@ -81,6 +87,11 @@ Conventions for COMMITTED shell scripts (repo tooling, CI, hooks). Distinct from
 - No `curl | bash` — download to file, verify, then run. Shell executes the prefix before transfer completes; truncated download runs a partial script.
 - `printf` format string always a literal — `printf "$user_input"` reintroduces `%` directives.
 
+## Git hygiene
+
+- Before committing a script: LF in the index — `git ls-files --eol <file>` must show `i/lf`. `i/crlf` → shebang line ends in `\r`, exec looks for interpreter `bash\r` and fails. Convert to LF, re-add, re-check.
+- Directly executed script → exec bit in the index: `git update-index --chmod=+x <file>` (sets it even where the checkout filesystem lacks exec bits, e.g. Windows); confirm `git ls-files -s <file>` shows mode `100755`. Missing → `Permission denied` on `./script` after clone.
+
 ## CI & tests
 
 - CI lints every bash script: `shellcheck` + `shfmt -d`, fail on any finding. Identify scripts by first-line shebang, not `*.sh` (extension misses extensionless tools, git hooks); walk tracked files (`git ls-files -z`), never raw `grep -rl` (descends `.git`/vendored dirs).
@@ -91,7 +102,7 @@ Conventions for COMMITTED shell scripts (repo tooling, CI, hooks). Distinct from
 
 Header and structure
 
-- [ ] `#!/usr/bin/env bash`, `set -Eeuo pipefail`, one-line purpose comment
+- [ ] new script: `#!/usr/bin/env bash`, `set -Eeuo pipefail`, one-line purpose comment
 - [ ] constants `readonly` + `UPPER_SNAKE_CASE`; command-substitution values assigned on a separate line (SC2155)
 - [ ] functions use `local`
 - [ ] logic in `main()`, called via `main "$@"` behind a `BASH_SOURCE` guard
@@ -132,3 +143,9 @@ Security
 - [ ] secrets never in argv; xtrace suppressed around secret handling
 - [ ] no `curl | bash` — download, verify, run
 - [ ] `printf` format string literal
+
+Existing scripts and commit
+
+- [ ] existing per-step-`$?` script: no `set -e`/`-u`/`pipefail` added; concrete spots raised to the user
+- [ ] every per-env/sibling copy changed; copies diffed, only intended differences remain
+- [ ] `git ls-files --eol` shows `i/lf`; executed scripts `100755` in `git ls-files -s`
