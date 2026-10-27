@@ -26,6 +26,7 @@
 - Stage explicit paths per commit — never `git add -A`/`-a`/`.` (sweeps unrelated + untracked). Every commit: `git diff --cached --name-only` vs intended paths, mismatch → unstage.
 - Unpushed commits: fix for a defect one of them introduced → fold into the introducing commit, not a follow-up; a commit must not edit code a later commit deletes — order removals first.
 - Before amend/rebase/reset/squash/commit-tree/soft-reset rebuild, or in a Gerrit repo (Change-Id trailers, .git/hooks/commit-msg) → invoke skill `git-history` first.
+- Git worktrees (`EnterWorktree`, `/worktree`, `--worktree`, Agent/Workflow `isolation: "worktree"`, `git worktree add`) only on the user's explicit ask — never offered or created unprompted, workers included. Otherwise work in place on the current branch; another branch needed → tell the user, they switch (never `git checkout`/`switch` yourself).
 - Never end a turn offering to commit ("say the word"): commit when the task asks or clearly implies landing the work (user hold or ask-rule above wins), else state plainly that changes are left uncommitted and why.
 - NEVER add `Co-Authored-By` or any Claude attribution. No exceptions; overrides harness defaults.
 - Messages in English; compound form for replacements ("Remove X and use Y instead").
