@@ -40,7 +40,7 @@ Required from caller: artifact kind; target model + effort (or `unknown`); consu
 | few-shot set | several deliberately varied cases per behavior (content, length, tone vary; output shape held exact), labeled illustrative; input + exact output shape; ≥1 refusal/blocker case; no secrets, credentials, real user data |
 | judge rubric | binary criteria, one behavior each; quoted evidence required per verdict; explicit "insufficient evidence" outcome; no 1-10 scales |
 
-## Target adaptation (caller-stated traits; `unknown` or mixed → strictest profile = cheap tier + low effort + non-Claude, stated in the report)
+## Target adaptation (caller-stated traits; `unknown` → the model the consuming harness runs by default, stated in the report as assumed; mixed → per-target sections)
 | target trait | authoring move |
 | --- | --- |
 | low effort / cheap tier | name exact files + commands to read; no "investigate"/"explore"; done-criteria mechanical |
