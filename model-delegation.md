@@ -9,7 +9,7 @@ Pick model + pattern + spawn sub-session. Goal: max quality/dollar, zero hangs, 
 | Haiku | triage, classify, extract, format, glue; short items, output mechanically checkable | multi-step reasoning, ambiguity, long tool loops, judge-only output | $0.10/$0.50 (prompt >100K: $0.50/$2.50) | grunt (SELECT 6), filter, route, pre-pass |
 | Sonnet | code, refactor, test, docs, tool loop | novel architecture, hard debug | $2/$10 | default worker for bulk/independent code tasks |
 | Opus | hard reasoning, plan, architecture, gnarly bug, security, judge | grunt = waste | $4/$20 | Claude Code default main loop (`opus` = Opus 5.5). Default advisor/orchestrator. May loop if task hard end-to-end |
-| Fable | top synthesis, hardest trade-off, arbitrate; gains largest at high effort, low often cost-competitive with Opus/Sonnet, scores higher | weekly cap share, 2.5x Opus price; headless `-p` bills credits without prompt | $10/$50 | off-ladder, see SELECT 2 |
+| Fable | top synthesis, hardest trade-off, arbitrate; gains largest at high effort, low often cost-competitive with Opus/Sonnet, scores higher | weekly cap share, 2x Opus price; headless `-p` bills credits without prompt | $8/$40 (Fable 5.2) | off-ladder, see SELECT 2 |
 
 ## AGENTS (named, `~/.claude/agents/`, call via Agent tool subagent_type)
 
@@ -105,7 +105,7 @@ Use: perf/refactor work user wants run semi-autonomously to convergence.
 ## SELECT
 
 1. Cheapest per completed task (all attempts + escalation + caller verification counted), not per token. Escalate on fail, never preemptive.
-2. Ladder Haiku → Sonnet → Opus. Fable off-ladder, weekly cap + 2.5x Opus price: never a default for any step; dispatch only on explicit user ask or to tie-break conflicting Opus verdicts; silent Opus fallback if unavailable.
+2. Ladder Haiku → Sonnet → Opus. Fable off-ladder, weekly cap + 2x Opus price: never a default for any step; dispatch only on explicit user ask or to tie-break conflicting Opus verdicts; silent Opus fallback if unavailable.
 3. Expensive loops SHORT: Opus plans/verifies/debugs, never types boilerplate. Cheap types, expensive thinks. Top model doing 20+ mechanical edits itself = delegate, don't push through.
 4. One task = one pattern. Mutation → P2 re-plan or P1 stop + re-pick.
 5. Unsure: routine + hard moments → P1. Parallel → P2. Iterative converge-to-done → P3. Neither → main-loop model alone, no spawns.
