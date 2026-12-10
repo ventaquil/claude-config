@@ -46,7 +46,7 @@ Invariants for ADR files. Procedure (create, transition, supersede, find) = `/ad
 
 ## Formatting
 
-- ADR = human-facing doc: CLAUDE.md "Claude-facing files" telegraphic/compact-table style never applies — write complete sentences. Follow CLAUDE.md Markdown (aligned table columns, 120-col limit) + user-docs formatting (no emoji, no mid-sentence hard wraps narrower than needed).
+- ADR = human-facing doc: `rules/doc-formats.md` "Claude-facing files" telegraphic/compact-table style never applies — write complete sentences. Follow `rules/doc-formats.md` Markdown (aligned table columns, 120-col limit) + user-docs formatting (no emoji, no mid-sentence hard wraps narrower than needed).
 - Repo markdownlint config / existing ADR language wins over these defaults.
 - Target ~1 page; longer → link a design doc from Links instead.
 
