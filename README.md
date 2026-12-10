@@ -7,8 +7,8 @@ and a minimal statusline. Files map 1:1 to `~/.claude/`.
 
 | Path                    | Purpose                                                                                                                                                                                         |
 |-------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `CLAUDE.md`             | Global instructions entry point — imports only `fable-mode.md` via `@`; points at `rules/`, `content-writing.md` and the on-demand skills                                                       |
-| `fable-mode.md`         | Working discipline: evidence before acting, scope, verification, autonomy, communication                                                                                                        |
+| `CLAUDE.md`             | Global instructions entry point — imports only `working-discipline.md` via `@`; points at `rules/`, `content-writing.md` and the on-demand skills                                               |
+| `working-discipline.md` | Working discipline: evidence before acting, scope, verification, autonomy, communication                                                                                                        |
 | `model-delegation.md`   | Model selection and delegation patterns; loaded on demand through the `delegation` skill, not at startup                                                                                        |
 | `content-writing.md`    | Content-writing pipeline and rules (briefs, fact ownership); read on demand from `CLAUDE.md` before delegating long-form or short-form copy                                                     |
 | `rules/`                | Path-scoped rules (language stacks, `ci-workflows.md`, `doc-formats.md`, ...), loaded only when a matching file is read                                                                         |
@@ -19,7 +19,7 @@ and a minimal statusline. Files map 1:1 to `~/.claude/`.
 ## External skills
 
 - [threat-or-treat-review](https://github.com/ventaquil/threat-or-treat-review) — precision-first, adversarially
-  verified code review; the default review vehicle referenced throughout `fable-mode.md` and `model-delegation.md`.
+  verified code review; the default review vehicle referenced throughout `working-discipline.md` and `model-delegation.md`.
   Installed separately into `~/.claude/skills/threat-or-treat-review/`.
 
 ## Install
@@ -33,8 +33,11 @@ Check https://github.com/ventaquil/claude-config and install it in my config; ad
 Manual: copy (or symlink) the contents into `~/.claude/`:
 
 ```sh
-cp -r CLAUDE.md fable-mode.md model-delegation.md content-writing.md rules agents skills statusline-command.sh ~/.claude/
+cp -r CLAUDE.md working-discipline.md model-delegation.md content-writing.md rules agents skills statusline-command.sh ~/.claude/
 ```
+
+Upgrading from a copy that has `fable-mode.md`: delete `~/.claude/fable-mode.md` after copying — it is now
+`working-discipline.md` and `CLAUDE.md` imports that instead.
 
 Upgrading from the flat layout: delete the old top-level `~/.claude/{go,python,rust,docker,shell-scripting,frontend}.md`
 copies after copying `rules/` — nothing imports them any more.

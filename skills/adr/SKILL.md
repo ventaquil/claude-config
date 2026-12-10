@@ -35,7 +35,7 @@ Transition target missing (no file with that number) or transition not in the ru
 
 ## 2. Template precedent
 
-- Repo `template.md`, `0000-*.md`, existing ADRs' section shape, filename pattern, language → wins over the built-in template (named-reference rule, fable-mode.md). Existing ADRs differ → follow the highest-numbered one.
+- Repo `template.md`, `0000-*.md`, existing ADRs' section shape, filename pattern, language → wins over the built-in template (named-reference rule, working-discipline.md). Existing ADRs differ → follow the highest-numbered one.
 - No precedent → built-in template below.
 
 ## 3. Number + filename

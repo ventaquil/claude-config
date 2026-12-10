@@ -55,7 +55,7 @@ Existing project's stack wins; the default below applies only to a project start
 
 ## Verification
 
-- Rendered-page verification per fable-mode.md: real browser, screenshot, console, plus empty/loading/error states. Green build proves nothing here.
+- Rendered-page verification per working-discipline.md: real browser, screenshot, console, plus empty/loading/error states. Green build proves nothing here.
 - Check the built output, not only the dev server: production build + preview on the host/port a human uses.
 
 ## Checklist
@@ -67,4 +67,4 @@ Existing project's stack wins; the default below applies only to a project start
 - [ ] Deps justified, lockfile committed, one package manager
 - [ ] Images via the framework pipeline, dimensions set
 - [ ] Telemetry env var set in project config + build stage (CLI opt-out is not enough)
-- [ ] Built output rendered and looked at in a real browser (fable-mode.md)
+- [ ] Built output rendered and looked at in a real browser (working-discipline.md)

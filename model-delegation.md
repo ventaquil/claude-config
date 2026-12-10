@@ -77,7 +77,7 @@ claude -p "$BRIEF" \
 - Silent on routine turns (plain bash, reads, mechanical edits): every call re-reads full transcript at advisor rates, uncached.
 - Advice vs evidence: own evidence contradicts a specific claim (step fails, file contents disagree) → evidence wins; surface the conflict, never silently obey or silently ignore.
 - Budget ≤ 3 calls/task. More = mis-scoped → stop, replan.
-- Additive: never replaces fable-mode.md Verification reviewer gate for nontrivial diffs.
+- Additive: never replaces working-discipline.md Verification reviewer gate for nontrivial diffs.
 - Subagents inherit advisor (pairing re-checked vs their model) → worker briefs (`grunt`, mechanical `developer` sweeps) say: don't consult the advisor unless blocked.
 - Fallback — native advisor missing or failing (silently off on: non-Anthropic API — Bedrock/Vertex/Foundry, gateway not forwarding it; `DO_NOT_TRACK=1`/`DISABLE_TELEMETRY`/`CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC`/`DISABLE_GROWTHBOOK` in Claude Code's env; `CLAUDE_CODE_DISABLE_ADVISOR_TOOL=1`; advisor ranks below main. Transcript: `Advisor unavailable (<code>)` / `Advisor declined to advise`) or outside Claude Code's harness → spawn `architect` (Opus `--effort high`), or `reviewer` (Opus) for routine verify/judge. Gets compressed problem + min context, NOT transcript; grounding loop cap ~5 tool calls + budget, then short directive advice per contract. Same triggers, same budget.
 
@@ -100,7 +100,7 @@ Use: 2+ independent chunks (multi-file refactor, multi-doc research, parallel an
 
 - Loop N iters (user picks, default 3-5; N = ceiling — stop once verify-diff passes): plan(`architect` or Sonnet) → implement(`developer`; `grunt` only per SELECT 6) → test(`developer`) → verify-diff(`reviewer`, med) against the plan's done-criteria.
 - Commit atomically per verified iteration. Close with threat-or-treat-review on full branch.
-- verify-diff diffs against real source, never the implementer's claim (fable-mode.md Verification).
+- verify-diff diffs against real source, never the implementer's claim (working-discipline.md Verification).
 
 Use: perf/refactor work user wants run semi-autonomously to convergence.
 
@@ -120,7 +120,7 @@ Use: perf/refactor work user wants run semi-autonomously to convergence.
 - Haiku pre-pass: 50 files → Haiku picks the relevant few → main loop reads those (handful of reads = main-loop work, CLAUDE.md Model delegation).
 - Batch trivia into one Haiku call. Haiku 5.5 bills 5x once a request's prompt >100K tokens (loop context accumulates): size each grunt <100K; split across parallel grunts over one big one.
 - Done-criteria explicit + checkable → no verify round-trips.
-- Verify asymmetry: cheap does, cheaper checks mechanics, Opus judges only if needed (nontrivial diff: reviewer gate per fable-mode.md Verification).
+- Verify asymmetry: cheap does, cheaper checks mechanics, Opus judges only if needed (nontrivial diff: reviewer gate per working-discipline.md Verification).
 - `--max-budget-usd` on every spawn: grunt 1-2, worker 3-5, advisor/orchestrator 10. Unbounded = leak.
 - No advisor/orchestrator for < 5 min task.
 - Opus 5.5 main loop at lower effort often beats a cheaper multi-model setup when work is one dependent chain or fits one context — spawn only when work is bulk, independent, or exceeds one context (CLAUDE.md Workflow rule + standing "use workflows" still win).

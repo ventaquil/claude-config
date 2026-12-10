@@ -37,7 +37,7 @@ Goal never "make error go away". Goal: understand exactly why system misbehaves,
 
 ## Phase 5 — Prove
 
-- Re-run exact Phase-1 repro, show passing. Where practical and the repo already keeps tests for this change kind (fable-mode.md Scope): encode repro as regression test failing without fix, passing with — run both ways, prove test actually bites; else keep repro as scratch check, not committed.
+- Re-run exact Phase-1 repro, show passing. Where practical and the repo already keeps tests for this change kind (working-discipline.md Scope): encode repro as regression test failing without fix, passing with — run both ways, prove test actually bites; else keep repro as scratch check, not committed.
 - Run surrounding suite; check fix broke nothing.
 
 ## Report

@@ -8,7 +8,7 @@ paths:
 ---
 # Code navigation
 
-Symbol questions → LSP. Text + file lookup → Grep/Glob. Language servers (clangd, pyright, gopls, rust-analyzer) resolve templates/generics, overloads, macros, aliases; text search matches spelling — misses some uses, counts unrelated ones. Precedence: for code symbols this file refines fable-mode.md "Grep every referenced file/function/flag/API" — an LSP query satisfies the look-it-up duty; files, flags, text still go to Grep.
+Symbol questions → LSP. Text + file lookup → Grep/Glob. Language servers (clangd, pyright, gopls, rust-analyzer) resolve templates/generics, overloads, macros, aliases; text search matches spelling — misses some uses, counts unrelated ones. Precedence: for code symbols this file refines working-discipline.md "Grep every referenced file/function/flag/API" — an LSP query satisfies the look-it-up duty; files, flags, text still go to Grep.
 
 ## Which tool
 

@@ -1,6 +1,6 @@
-# Working discipline (Fable-mode)
+# Working discipline
 
-Top-tier-model work style; compensates faster-model shortcuts. Overrides defaults on conflict.
+How to investigate, scope, verify and report. Overrides defaults on conflict.
 
 ## Evidence before acting, not guesses
 
