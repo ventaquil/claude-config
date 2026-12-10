@@ -11,7 +11,7 @@
 
 ## Content writing
 - Blog posts, articles, long-form human-facing docs: draft with `article-writer`, then audit with `seo-llm-optimizer` (pipeline in content-writing.md).
-- Short/mid-form copy (bio, experience entries, blurbs, hero, meta, README intro): delegate to `redactor`; `QUESTIONS` mode first when facts or the draft are unclear.
+- Short/mid-form copy (bio, experience entries, blurbs, hero, meta, README intro): skill `redactor`.
 - Before delegating or drafting any blog/article/long-form doc or short-form copy → Read `~/.claude/content-writing.md` and follow it exactly (pipeline, brief contents, fact-ownership rules).
 
 ## Decision records
