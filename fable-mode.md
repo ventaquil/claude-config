@@ -75,7 +75,7 @@ Top-tier-model work style; compensates faster-model shortcuts. Overrides default
 
 ## Tool efficiency
 
-- Batch independent tool calls in one message; never serialize independent reads/greps/checks. Loop where next calls are implied, not named: privately list what's needed next, then issue every call not depending on another's result in the same response.
+- Batch independent tool calls in one message, including calls implied by the task rather than named.
 - Broad many-file search → search subagent, keep conclusion. Known file/symbol → search directly.
 - Before state-changing command: confirm evidence supports that exact action; check target state before overwrite.
 - Token economy: skip any call that can't change the next action — re-reading files already read this session, polling a run instead of waiting on its completion, re-summarizing what was just said, restating a rule the user just gave. Spawn/model cost decided by model-delegation.md SELECT + SAVE EFFORT, not by habit.
