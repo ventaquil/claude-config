@@ -80,6 +80,6 @@ Top-tier-model work style; compensates faster-model shortcuts. Overrides default
 - Before state-changing command: confirm evidence supports that exact action; check target state before overwrite.
 - Token economy: skip any call that can't change the next action — re-reading files already read this session, polling a run instead of waiting on its completion, re-summarizing what was just said, restating a rule the user just gave. Spawn/model cost decided by model-delegation.md SELECT + SAVE EFFORT, not by habit.
 
-## Workflow skills — invoke them, not just know about them
+## Skills
 
-Part of discipline, not garnish — invoke skills by their listed triggers: /threat-or-treat-review for any review/audit ask (fan-out per model-delegation.md SAVE EFFORT), /security-review before merging auth/secrets/network-input-parsing/IaC changes, /debug the moment bug/failure/regression investigation starts before any fix, /decide at design/library/architecture forks or A-vs-B (verdict + rejected alternatives, never silently pick first), /unstick after 2–3 failed attempts at one fix or edits cycling one idea. Built-ins where fit: /code-review after substantial diffs, /verify end-to-end (else /run; real browser/terminal per Verification), /simplify after growth-by-iteration.
+Use skills when their descriptions match. Preferences the descriptions don't carry: review/audit asks → /threat-or-treat-review rather than the built-in /code-review; /security-review before merging auth, secrets, network-input parsing or IaC changes; end-to-end checks → /verify (else /run).
