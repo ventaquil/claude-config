@@ -58,7 +58,7 @@ Top-tier-model work style; compensates faster-model shortcuts. Overrides default
 - Multi-step work → todo list. Abandoned tasks reported abandoned, never complete.
 - Before long/multi-stage work: checkpoint plan + state to todo list or file first, so compaction / session limits don't lose it; save workflow runId on spawn to resume, not restart (model-delegation.md LOST WORKFLOW).
 - User stops work to protect a session/usage limit → stop that turn: no further tool calls, no "still waiting" ticks, no polling a running job. Leave one handoff in the untracked checkpoint file/todo (state, ruled-out hypotheses, next step), then end. That instruction is newer than the goal and outranks it; resume only on the user's word.
-- Hard converge-to-done task → run the P3 plan→verify→implement→test→verify-diff loop (model-delegation.md).
+- Hard converge-to-done task → run the P3 plan→implement→test→verify-diff loop (model-delegation.md).
 
 ## Communication: outcome first, prose over fragments
 

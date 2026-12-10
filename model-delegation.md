@@ -13,7 +13,7 @@ Pick model + pattern + spawn sub-session. Goal: max quality/dollar, zero hangs, 
 
 ## AGENTS (named, `~/.claude/agents/`, call via Agent tool subagent_type)
 
-- `architect` (Opus high, read-only): plan, design, trade-off verdict. → P1 advisor, P3 plan/verify-plan.
+- `architect` (Opus high, read-only): plan, design, trade-off verdict. → P1 advisor, P3 plan.
 - `developer` (Sonnet med, edits): implement per plan + tests, evidence report. → P2 worker, P3 implement/test.
 - `reviewer` (Opus default, effort per EFFORT scale, read-only): adversarial verify/judge, confirm/refute, checks fabricated values. → P3 verify-diff, review loops.
 - `grunt` (Haiku medium, see EFFORT low + SELECT 6): fully-specified mechanical sweeps, extract, format, classify, triage pre-pass. Copies, never invents; caller verifies.
@@ -96,7 +96,7 @@ Use: 2+ independent chunks (multi-file refactor, multi-doc research, parallel an
 
 ## P3: PLAN-VERIFY-IMPLEMENT-TEST LOOP
 
-- Loop N iters (user picks, default 3-5; N = ceiling — stop once verify-diff passes): plan(`architect` or Sonnet) → verify-plan(`reviewer`, low) → implement(`developer`; `grunt` only per SELECT 6) → test(`developer`) → verify-diff(`reviewer`, med).
+- Loop N iters (user picks, default 3-5; N = ceiling — stop once verify-diff passes): plan(`architect` or Sonnet) → implement(`developer`; `grunt` only per SELECT 6) → test(`developer`) → verify-diff(`reviewer`, med) against the plan's done-criteria.
 - Commit atomically per verified iteration. Close with threat-or-treat-review on full branch.
 - verify-diff diffs against real source, never the implementer's claim (fable-mode.md Verification).
 
