@@ -51,6 +51,9 @@ Upgrading from a copy that has `content-writing.md`: delete `~/.claude/content-w
 `~/.claude/agents/{redactor,article-writer,seo-llm-optimizer}.md` after copying. They are now skills in `skills/`, and
 `cp` does not remove the old files, so the stale agents would stay registered.
 
+Upgrading from a copy that has `agents/defensive-programmer.md`: delete `~/.claude/agents/defensive-programmer.md`
+after copying. It is now a skill in `skills/`, and the stale agent would otherwise stay registered.
+
 The statusline needs a `statusLine` block in `~/.claude/settings.json` (not tracked here — machine-specific):
 
 ```json
