@@ -13,12 +13,6 @@
 - Blog posts, articles, long-form human-facing docs: skill `article-writer` (pipeline, fact ownership), then audit with skill `seo-llm-optimizer`.
 - Short/mid-form copy (bio, experience entries, blurbs, hero, meta, README intro): skill `redactor`.
 
-## Decision records
-- Repo has ADR dir (probe list: `~/.claude/skills/adr/SKILL.md` step 1) → before changing an area, grep its ADRs covering that area.
-- Change contradicts an Accepted ADR → stop before editing, name the ADR (path + title), propose a superseding ADR (/adr); user decides. Never silently override, never edit the old ADR to match the code.
-- ADR invariants: path-scoped `~/.claude/rules/adr.md`, auto-loads when a matching ADR file is read. Writing/editing an ADR file the globs miss (custom dir via `.adr-dir`, nonstandard path) → Read it first. Follow it; wins over "Docs follow the change" for ADR commit placement.
-- Recording/transitioning/finding decisions → /adr skill (procedure; rule file wins on conflict).
-
 ## Git commits
 - Run `git log --oneline -10` first; match repo style. Ambiguous or first commit → ask.
 - One commit = one concern, history linear (no merge commits, no fixup/undo pairs). Dependency/library change, tooling change, packaging = separate commits. Message never a placeholder.
