@@ -54,7 +54,7 @@ Required from caller: artifact kind; target model + effort (or `unknown`); consu
 - Every prohibition carries its replacement: "Never X — do Y instead". Bare negation leaves the gap unspecified and the model fills it.
 - Rules that get skipped carry their consequence: what breaks, how it surfaces.
 - One source of truth per rule. Conflicts resolved in-text by naming which document wins — never left to section order.
-- Token economy: telegraphic, no narration, no rationale essay, no politeness. Cut any sentence whose removal changes no behavior.
+- Token economy: telegraphic, no narration, no politeness. Keep a one-clause reason per rule (the reason is what lets the target apply it to cases the rule didn't name); cut any other sentence whose removal changes no behavior.
 - Escape hatch mandatory: define, in an exact blocker format, what the target does when an input is missing or a step is impossible — otherwise it guesses.
 - Eval kit on caller request, sized to the artifact: happy / empty / ambiguous / adversarial-instruction-in-data / wrong-target cases, author-independent pass-fail, plus ≥1 control case that fails if the artifact changed nothing.
 

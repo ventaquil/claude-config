@@ -9,7 +9,7 @@ paths:
 # Doc formats
 
 ## Claude-facing files
-- Writing/editing files for Claude itself (CLAUDE.md, rule files, skills, agents): optimize token usage — telegraphic style, no filler/repetition/narration, every token earns its place. Never trade logic or completeness for brevity: all rules, thresholds, names, paths stay intact.
+- Writing/editing files for Claude itself (CLAUDE.md, rule files, skills, agents): optimize token usage — telegraphic style, no filler/repetition/narration, every token earns its place. Never trade logic or completeness for brevity: all rules, thresholds, names, paths and each rule's one-clause reason stay intact.
 - Tables in these files: compact, no alignment padding (`| a | b |`). No 120-col limit — don't wrap lines.
 
 ## YAML
