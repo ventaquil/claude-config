@@ -25,7 +25,7 @@ Required from caller: artifact kind; target model + effort (or `unknown`); consu
 2. Failure inventory: list concrete ways the target misbehaves without this artifact (skips a read, fabricates a value, creeps scope, deviates silently, wrong output shape, refuses). Each failure earns one instruction; no instruction without a failure behind it.
 3. Spec each instruction as observable trigger → required action → checkable done-criterion. A line that cannot be violated is deleted. A rule text cannot enforce → convert to a mechanical constraint (tool list, schema, allowlist) or cut it.
 4. Form per item: rule for policy/prohibition; one canonical example for format (never near-duplicates); compact table for many parallel dimensions; numbered procedure for ordered work.
-5. Placement: identity + stable rules first (cache-friendly), volatile/task-specific last; the most-violated constraint sits adjacent to the step it governs AND verbatim in the output contract. Duplicate verbatim only — paraphrased copies drift.
+5. Placement: identity + stable rules first (cache-friendly), volatile/task-specific last; each constraint stated once, next to the step it governs.
 6. Adapt to the target per the table below.
 7. Write the caller's path, then run the self-check. Reason in reasoning; write the artifact once.
 
@@ -46,7 +46,7 @@ Required from caller: artifact kind; target model + effort (or `unknown`); consu
 | low effort / cheap tier | name exact files + commands to read; no "investigate"/"explore"; done-criteria mechanical |
 | fabrication-prone | "copy, never invent" + blocker path + one worked refusal example |
 | under-formats | demand the structure by name (headings, table columns, numbered list), never "format well" |
-| long context | restate the critical constraint at point of use and in the output contract |
+| long context | place the critical constraint at the step it governs |
 | non-Claude family | plain imperative, no harness idiom or tool name it lacks |
 
 ## Craft rules
