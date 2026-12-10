@@ -60,10 +60,35 @@ flags (`git commit -am`, `git -C <dir> push`) still get through — the prose ru
     "Bash(git commit -a:*)",
     "Bash(git commit --all:*)",
     "mcp__github__push_files",
-    "mcp__github__create_or_update_file"
+    "mcp__github__create_or_update_file",
+    "mcp__gitlab__add_commit"
   ]
 }
 ```
+
+`mcp__gitlab__add_commit` commits and pushes through the API, so it bypasses the push deny and needs its own entry.
+
+Actions that create a request or post to a review thread are allowed only on the user's explicit request. They belong in
+an `ask` list rather than `deny`, so each call prompts instead of being blocked outright:
+
+```json
+"permissions": {
+  "ask": [
+    "Bash(gh pr create:*)",
+    "Bash(gh pr merge:*)",
+    "Bash(glab mr create:*)",
+    "Bash(glab mr merge:*)",
+    "mcp__gitlab__save_merge_request",
+    "mcp__gitlab__accept_merge_request",
+    "mcp__gitlab__save_note",
+    "mcp__gitlab__save_merge_request_review",
+    "mcp__gerrit__post_review_comment",
+    "mcp__gerrit__publish_drafts"
+  ]
+}
+```
+
+Write tools of other MCP servers whose writes need consent, such as ticketing systems and wikis, go in the same list.
 
 The P1 advisor pattern in `model-delegation.md` uses Claude Code's native
 [advisor tool](https://code.claude.com/docs/en/advisor), so `~/.claude/settings.json` should also set the advisor model:
