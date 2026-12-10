@@ -12,12 +12,11 @@ Goal: real-user speed, every change proven by measurement. Score = evidence, not
 Tool commands: Read `~/.claude/skills/pagespeed/references/recipes.md` before running any measurement.
 
 ## Roles
-- Main loop: owner gates (Phase 4), decisions, briefs. Measuring loops run in `web-perf-auditor` (they flood the main context).
-- `web-perf-auditor` (baseline, classify, snapshot, verify). Brief carries: phase(s); page paths; source to match (PSI / prod / quick tunnel / localhost); scratch dir = only writable path; pre-change snapshot dir (verify) or, when none exists, Recovery inputs (Phase 6); tunnel allowed y/n; location of the repo's header/server config (server conf, platform header file such as `_headers`, framework middleware) + Dockerfile path or `none`. Item missing → auditor returns `BLOCKER: <item>`.
-- `developer` (fixes). Brief = approved Phase 3 rows + Phase 5 section of this file + owner gate decisions quoted verbatim. Sent only after the Snapshot step is done.
-- `reviewer` (code check) against the plan + pre-change snapshot.
-- Done needs both the auditor verify (Phase 6) and a reviewer verdict — on a sample site code review missed a simulated LCP regression the measuring lane caught.
-- Sources disagree → main loop or `architect` arbitrates with all numbers. Auditor reports all, never picks one silently.
+- Main loop: plan (Phase 3 rows), owner gates (Phase 4), decisions, fixes (Phase 5), arbitration when sources disagree (with all numbers). Fixes start only after the Snapshot step is done; scope = approved Phase 3 rows + owner gate decisions quoted verbatim.
+- `lab` measures (baseline, classify, snapshot, verify) — measuring loops flood the main context. It follows `~/.claude/skills/pagespeed/references/measuring.md`. Brief names this skill and carries: phase(s); page paths; source to match (PSI / prod / quick tunnel / localhost); scratch dir = only writable path; pre-change snapshot dir (verify) or, when none exists, Recovery inputs (Phase 6); tunnel allowed y/n; location of the repo's header/server config (server conf, platform header file such as `_headers`, framework middleware) + Dockerfile path or `none`. Item missing → lab returns `BLOCKER: <item>`.
+- `checker` does the final check against the user's request, the plan + pre-change snapshot.
+- Done needs both the lab verify (Phase 6) and a checker verdict — on a sample site code review missed a simulated LCP regression the measuring lane caught.
+- Sources disagree → lab reports all, never picks one silently; main loop arbitrates.
 
 ## Phase 1 — Baseline where the user measured
 - Record source: tool (PSI / Lighthouse CLI), form factor, URL, origin (prod = public URL on its own host, no tunnel / quick tunnel = local version exposed for PSI / localhost). Per page: Perf, A11y, BP, SEO + FCP/LCP/CLS/TBT.
@@ -55,11 +54,11 @@ General Lighthouse guidance (not measured here): PSI field data (CrUX) and lab d
 - Edge/CDN/proxy dashboard, DNS, or hosting-panel settings (only when evidence shows such a layer, e.g. Cloudflare zone): never changed from code or by an agent. Owner approves → state consequences, owner applies.
 - Approved → implement exactly the approved change, nothing wider. Rejected → record `rejected by owner`, never re-raise to chase the score; report names it as remaining cost.
 
-## Snapshot — after Phase 3 rows + Phase 4 gates approved, before `developer` starts
-- Owner: main loop, or `web-perf-auditor` briefed with phase `snapshot`.
+## Snapshot — after Phase 3 rows + Phase 4 gates approved, before fixes start
+- Owner: main loop, or `lab` briefed with phase `snapshot`.
 - Copy every existing file the approved rows touch to `<scratch>/pre/` (repo-relative paths kept). Set uncertain → copy the whole tree minus ignored files (recipes Snapshot).
 - `<scratch>/pre.new` = files the plan says it will create, one repo-relative path per line (empty file if none).
-- Done: every planned existing path present under `<scratch>/pre/`; `pre.new` exists. Only then send the `developer` brief.
+- Done: every planned existing path present under `<scratch>/pre/`; `pre.new` exists. Only then start fixes.
 - Fix already applied without snapshot → Phase 6 Recovery, never a bare BLOCKER.
 
 ## Phase 5 — Fix catalog (measured on a sample site unless marked UNTESTED)
@@ -91,7 +90,7 @@ General Lighthouse guidance (not measured here): PSI field data (CrUX) and lab d
 - Variant picked → re-run visual identity (masks + crops read) on the kept variant before done.
 - End: every temp server you started removed. Docker path: every `psi-*` container/network/image removed, proof `docker ps -a --filter name=psi-` empty. Process path: each recorded PID gone (`ps -p <pid>` header only) + its port no longer listening (`ss -ltn`). Host cloudflared started → its PID gone + tunnel URL no longer 200 (recipes Temp serving, Tunnel).
 
-Done when all hold: auditor verify report per source; reviewer `VERDICT`; 0 px outside masks (kept variant included); before source + confidence stated if Recovery used; mirror-check script diff empty; per-page checks k/k; every "0 found" check has a control that fired; temp-server cleanup proof (for each path used: `psi-*` list empty, or started PIDs gone + ports free) + host tunnel stopped (if used); every gate approved, rejected, or listed pending; each original ask marked done/skipped/changed. Nothing committed or pushed unasked.
+Done when all hold: lab verify report per source; checker `VERDICT`; 0 px outside masks (kept variant included); before source + confidence stated if Recovery used; mirror-check script diff empty; per-page checks k/k; every "0 found" check has a control that fired; temp-server cleanup proof (for each path used: `psi-*` list empty, or started PIDs gone + ports free) + host tunnel stopped (if used); every gate approved, rejected, or listed pending; each original ask marked done/skipped/changed. Nothing committed or pushed unasked.
 
 ## Report format
 Per page, separate table per source (lab-simulated / observed / tunnel / PSI), values `before → after`:

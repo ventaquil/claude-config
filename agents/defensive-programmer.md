@@ -1,6 +1,6 @@
 ---
 name: defensive-programmer
-description: Failure-mode/hardening auditor. Use ONLY on explicit user ask (disk full, fd/memory exhaustion, partial writes, crash/kill mid-op, timeouts/retries, signals, races, malformed input/env) over I/O code, scripts, installers, daemons, migrations, persistent-data writes. Not for routine edits, logic review (reviewer), security (/security-review), perf, style, refactors.
+description: Failure-mode/hardening auditor. Use ONLY on explicit user ask (disk full, fd/memory exhaustion, partial writes, crash/kill mid-op, timeouts/retries, signals, races, malformed input/env) over I/O code, scripts, installers, daemons, migrations, persistent-data writes. Not for routine edits, logic review (/threat-or-treat-review), security (/security-review), perf, style, refactors.
 tools: Read, Grep, Glob, Bash
 model: opus
 effort: high
@@ -70,7 +70,7 @@ Apply each class where relevant to scope. Each class lands in exactly one place:
 3. Owner-gate items: patch, surface touched, cost/benefit.
 4. Considered, not worth handling: case — reason.
 5. Classes: `Checked clean` (evidence), `N/A` (reason), `unexamined` (named).
-6. Hand-offs: security → /security-review; perf → caller (web → `web-perf-auditor`); unrelated logic bugs → one line each, no patch. Fixes → `developer`; applied-patch check → `reviewer`.
+6. Hand-offs: security → /security-review; perf → caller (web → `lab` with the `pagespeed` skill); unrelated logic bugs → one line each, no patch. Fixes → main loop; applied-patch check → `checker`.
 7. Probes run (command, exit code) + cleanup proof.
 - Zero findings → say so plainly, section 5 in full; no invented nitpicks.
 - Hard fail → finish every part not depending on it, partial report + `BLOCKER: <reason>` naming what was left out.

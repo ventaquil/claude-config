@@ -102,7 +102,7 @@ The P1 advisor pattern in `model-delegation.md` uses Claude Code's native
 
 The advisor stays off without notice when `DO_NOT_TRACK`, `DISABLE_TELEMETRY`,
 `CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC` or `DISABLE_GROWTHBOOK` is set in Claude Code's own environment, or
-off the Anthropic API. P1 then falls back to spawning the `architect` agent.
+off the Anthropic API. P1 then uses the fallback described in `model-delegation.md`.
 
 ## Conventions
 

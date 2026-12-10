@@ -42,7 +42,7 @@ done
 cp -a <scratch>/pre/. <scratch>/before/                       # planned-set snapshot: touched files back to pre-change
 (cd <scratch>/before && xargs -r rm -f -- < <scratch>/pre.new)  # files the change created
 ```
-- Whole-tree snapshot → replace the `cp -a` line with `(cd <scratch>/pre && cp -a --parents -- <touched paths> <scratch>/before/)`; touched paths = `developer` changed-file list, each confirmed to differ from its `pre/` copy.
+- Whole-tree snapshot → replace the `cp -a` line with `(cd <scratch>/pre && cp -a --parents -- <touched paths> <scratch>/before/)`; touched paths = the fix's changed-file list, each confirmed to differ from its `pre/` copy.
 - Both copies taken at the same moment (peer sessions edit `<repo>` concurrently).
 - No snapshot (SKILL.md Phase 6 Recovery): per touched file, in `<scratch>/before/`, first available: pre-task copy (`cp`); `git -C <repo> show HEAD:<path> > <scratch>/before/<path>` only if the pre-task `git status` showed that file clean; owner-supplied file; reconstruction = reverse-apply this session's diff of that file (`patch -R`). Record per file `source | confidence`. None → `BLOCKER: no pre-task version of <path>`.
 - Build in each copy: repo has a prod Dockerfile stage → `docker build --target <prod stage> -t psi-<side>:local <scratch>/<side>` (image carries the matching server conf). Else the repo's own build command (package scripts, Makefile or equivalent the repo uses), run in `<scratch>/<side>` with telemetry env set.

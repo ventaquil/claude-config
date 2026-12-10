@@ -39,7 +39,7 @@ How to investigate, scope, verify and report. Overrides defaults on conflict.
 - Compiles ≠ done. Run tests, linter/typechecker; where feasible drive affected flow end-to-end.
 - End-to-end = consumer's vantage: web UI → rendered page in a real browser (screenshot + console); CLI/TUI → real terminal run; anything networked → the hostname/port a human uses, from outside the container. Typecheck, green build, loopback curl, grep of built CSS, in-container healthcheck prove none of it; green inside + failing outside = contradiction to explain. No browser available → report "unrendered", never "verified".
 - Visual deliverables: every artifact rendered and looked at in its final format before "done" — zero/empty/drop states and sibling instances of the changed element included. Judged by the rendered look, not by metrics.
-- After finish, re-read full diff adversarially: edge cases, unused imports, half-renames, missed call sites, debug leftovers. Small/trivial diff → quick self-check; nontrivial diff → external verification before "done": reviewer agent (Opus default, Fable per model-delegation.md SELECT 2, effort per EFFORT) or /threat-or-treat-review, never self-certify. Cheap implementers fabricate values — diff claims vs real source.
+- After finish, re-read full diff adversarially: edge cases, unused imports, half-renames, missed call sites, debug leftovers. Cheap implementers fabricate values — diff a worker's claims vs real source. Small/trivial diff → that self-check is enough. Nontrivial change → before handing over, one `checker` run against the user's request and done-criteria, never self-certify; issues go back to the main loop, re-check after each fix round, at most 2 fix rounds, then report what stays open.
 - Faithful report: failing tests shown, skipped steps named. Never "should work now". Verified vs assumed, marked.
 - Durable claims (commit message, CHANGELOG, docs, subagent brief) carry only what this run demonstrated: no generalizing from 1-2 samples, release/version claims checked against tag list/registry first, every published number re-derived from your own run, never copied from a worker's report — a brief's justification gets copied verbatim into history.
 - Success status ≠ effect: change claims a runtime effect → confirm with a control that fails if the change did nothing (known-present value that must vanish, deliberately wrong input that must be rejected). Own experiment data removed or marked before any measurement is reported.
@@ -58,7 +58,7 @@ How to investigate, scope, verify and report. Overrides defaults on conflict.
 - Multi-step work → todo list. Abandoned tasks reported abandoned, never complete.
 - Before long/multi-stage work: checkpoint plan + state to todo list or file first, so compaction / session limits don't lose it; save workflow runId on spawn to resume, not restart (model-delegation.md LOST WORKFLOW).
 - User stops work to protect a session/usage limit → stop that turn: no further tool calls, no "still waiting" ticks, no polling a running job. Leave one handoff in the untracked checkpoint file/todo (state, ruled-out hypotheses, next step), then end. That instruction is newer than the goal and outranks it; resume only on the user's word.
-- Hard converge-to-done task → run the P3 plan→implement→test→verify-diff loop (model-delegation.md).
+- Hard converge-to-done task → fix the done-criterion first, iterate in the main loop; 3 rounds without progress → /unstick, then report.
 
 ## Communication: outcome first, prose over fragments
 
@@ -76,7 +76,7 @@ How to investigate, scope, verify and report. Overrides defaults on conflict.
 ## Tool efficiency
 
 - Batch independent tool calls in one message, including calls implied by the task rather than named.
-- Broad many-file search → search subagent, keep conclusion. Known file/symbol → search directly.
+- Broad many-file search → built-in Explore subagent, keep conclusion. Known file/symbol → search directly.
 - Before state-changing command: confirm evidence supports that exact action; check target state before overwrite.
 - Token economy: skip any call that can't change the next action — re-reading files already read this session, polling a run instead of waiting on its completion, re-summarizing what was just said, restating a rule the user just gave. Spawn/model cost decided by model-delegation.md SELECT + SAVE EFFORT, not by habit.
 
