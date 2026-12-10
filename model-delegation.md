@@ -62,6 +62,8 @@ claude -p "$BRIEF" \
 1. `claude -p` spawn writes declared file `$RESULT.json`; in-harness Agent/Workflow: returned message/schema output. No result = fail.
 2. Parent ALWAYS reads + verifies after `wait`. No fire-and-forget.
 3. Brief ends: "Final message = ONLY deliverable (or JSON per schema). No commentary."
+3a. Spawn with `--max-budget-usd`: the brief states the cap ("Spend cap: $<N>; the run ends without a result when it is
+    hit — near it, stop and return partial work + `BLOCKER: budget`").
 4. Worker hard-fail → exit with partial + blocker note. Parent decides re-brief vs abort.
 5. Blast radius in EVERY brief: exact writable paths, everything else read-only. No delete/move outside them, no `git checkout`/`switch` in the user's tree (branch work → own throwaway worktree only on the user's explicit ask, else worker stops + reports the blocker), no push or remote write — CLAUDE.md push ban binds workers too. Enforce mechanically (agent `tools:` list, `--allowedTools`/deny rules); prose alone doesn't hold.
 6. Parent verifies after every run, beyond the result file: HEAD unchanged, remote refs unmoved, untracked AND ignored paths intact — `git status` can't show what a worker destroyed there.
