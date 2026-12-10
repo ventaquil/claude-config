@@ -12,11 +12,11 @@ Goal: real-user speed, every change proven by measurement. Score = evidence, not
 Tool commands: Read `~/.claude/skills/pagespeed/references/recipes.md` before running any measurement.
 
 ## Roles
-- Main loop: owner gates (Phase 4), decisions, briefs. Measuring loops never run in main loop → `web-perf-auditor`.
+- Main loop: owner gates (Phase 4), decisions, briefs. Measuring loops run in `web-perf-auditor` (they flood the main context).
 - `web-perf-auditor` (baseline, classify, snapshot, verify). Brief carries: phase(s); page paths; source to match (PSI / prod / quick tunnel / localhost); scratch dir = only writable path; pre-change snapshot dir (verify) or, when none exists, Recovery inputs (Phase 6); tunnel allowed y/n; location of the repo's header/server config (server conf, platform header file such as `_headers`, framework middleware) + Dockerfile path or `none`. Item missing → auditor returns `BLOCKER: <item>`.
 - `developer` (fixes). Brief = approved Phase 3 rows + Phase 5 section of this file + owner gate decisions quoted verbatim. Sent only after the Snapshot step is done.
 - `reviewer` (code check) against the plan + pre-change snapshot.
-- Done needs BOTH auditor verify (Phase 6) AND reviewer verdict — on a sample site code review missed a simulated LCP regression the measuring lane caught.
+- Done needs both the auditor verify (Phase 6) and a reviewer verdict — on a sample site code review missed a simulated LCP regression the measuring lane caught.
 - Sources disagree → main loop or `architect` arbitrates with all numbers. Auditor reports all, never picks one silently.
 
 ## Phase 1 — Baseline where the user measured
@@ -46,7 +46,7 @@ General Lighthouse guidance (not measured here): PSI field data (CrUX) and lab d
 - Grep how the repo already does it (font file naming, header files, colour tokens) before proposing; follow that precedent.
 - Needed value absent from repo or run output → `BLOCKER: <value>`, never a placeholder.
 
-## Phase 4 — Owner gates: STOP and ask, one cost/benefit line each, before
+## Phase 4 — Owner gates: stop and ask, one cost/benefit line each, before
 - Removing/weakening a protection: email obfuscation, bot/WAF features, CSP directives incl. adding `style-src 'unsafe-inline'`. Offer protection-keeping alternatives first. User says "just remove it" → still give the one cost/benefit line first, then proceed. Approved removal → Phase 6 removal branch.
 - Visible design change (colour, token, layout). Offer first: switch failing elements to an existing higher-contrast token; never change a shared token (also used decoratively).
 - New dependency; CI / Dockerfile / header / infra file outside the task; URL/slug change.
@@ -64,7 +64,7 @@ General Lighthouse guidance (not measured here): PSI field data (CrUX) and lab d
 
 ## Phase 5 — Fix catalog (measured on a sample site unless marked UNTESTED)
 - Google Fonts (cross-origin css2 → woff2 chain; measured on a sample site: main FCP cost): self-host the exact woff2 Google serves — fetch css2 with a modern Chrome UA, download latin + latin-ext per family/style, copy `unicode-range` verbatim, keep `font-display: swap`, follow repo font file naming. Subsets: scan built HTML for non-ASCII chars (accented letters → latin-ext subset).
-- Font preload: `<link rel="preload" as="font" type="font/woff2" crossorigin>` — without `crossorigin` = double fetch. Preload fonts carrying glyphs of above-the-fold text on EVERY page, latin-ext included when its glyph (a non-ASCII letter) sits above the fold on every page. Never preload fonts used only on some pages or below the fold (e.g. a style or family used only in body content) — extra preloads compete with the LCP resource. Each extra preload proven by A/B, medians of 3 (recipes Variants).
+- Font preload: `<link rel="preload" as="font" type="font/woff2" crossorigin>` — without `crossorigin` = double fetch. Preload fonts carrying glyphs of above-the-fold text on every page, latin-ext included when its glyph (a non-ASCII letter) sits above the fold on every page. Never preload fonts used only on some pages or below the fold (e.g. a style or family used only in body content) — extra preloads compete with the LCP resource. Each extra preload proven by A/B, medians of 3 (recipes Variants).
 - Before reasoning which font to preload: read the LCP element from the Lighthouse JSON (recipes Median-of-3 loop) — measured on a sample site: guessed `h1` was wrong, real LCP was a styled paragraph, first misidentified as the heading.
 - Measured on a sample site (Lighthouse 13.5.0 mobile, medians of 3): latin-ext preload of the font carrying an above-the-fold non-ASCII glyph lowered FCP on pages with the glyph, adopted; extra preloads of fonts not needed above the fold on every page made LCP + perf worse; no preloads clearly worst. Table: recipes Variants.
 - Render-blocking site CSS: inline where the framework supports it. Cost: bytes per HTML, no cross-page cache, needs CSP `style-src 'unsafe-inline'` → Phase 4 gate. Scripts stay external unless CSP allows inline scripts.
@@ -83,7 +83,7 @@ General Lighthouse guidance (not measured here): PSI field data (CrUX) and lab d
 - Both sides: same tool version, form factor, pages, run count.
 - Visual identity: pixel diff 0 px outside masked intentional changes, then LOOK at crops (non-ASCII glyphs). Mobile widths 320/360/375/402/440 — below target device too (measured on a sample site: non-wrapping text overflowed at narrow widths).
 - Mirror check = script output (diff/cmp of the normalized rule sets, recipes Header mirror check), never reading the files; no script output → report `mirror check not run`.
-- Per-page checks (preload href == CSS `url()`, preload count, request count) run on EVERY page in the set; report passed/total (e.g. 5/5). Fewer pages checked → report `<k>/<total>`, never a pass (recipes Per-page checks).
+- Per-page checks (preload href == CSS `url()`, preload count, request count) run on every page in the set; report passed/total (e.g. 5/5). Fewer pages checked → report `<k>/<total>`, never a pass (recipes Per-page checks).
 - Every "0 found" check (pixel diff, console/CSP errors, audit items, double fetch) needs a control that fails if the check is blind: e.g. injected CSP violation → console counter fires; 1 px-shifted screenshot → comparer reports nonzero. No control run → result reported `unverified (no control)` (recipes Controls).
 - Protection kept (e.g. email obfuscation) → check via real path (tunnel/prod): no plain address in raw HTML, decoded address renders, mailto works, no CSP console errors.
 - Protection removal owner-approved → expectation flips: protection script absent from HTML, render-blocking audit 0 items, address plain in HTML. Report states which branch applied.

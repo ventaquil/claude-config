@@ -1,6 +1,6 @@
 # MODEL DELEGATION
 
-Pick model + pattern + spawn sub-session. Goal: max quality/dollar, zero hangs, result ALWAYS back to parent. Never default to biggest model or hardcode topology. Any model may run loops if role demands.
+Pick model + pattern + spawn sub-session. Goal: max quality/dollar, zero hangs, every result back to the parent. Never default to biggest model or hardcode topology. Any model may run loops if role demands.
 
 ## MODELS
 
@@ -36,7 +36,7 @@ Pick model + pattern + spawn sub-session. Goal: max quality/dollar, zero hangs, 
 
 ## SPAWN MECHANICS (fix hang + lost result)
 
-Prefer in-harness Agent/Workflow tool first — same result contract, no shell plumbing. Bash `claude -p` only when spawning outside this harness. Full incantation ALWAYS, bare `claude` never:
+Prefer in-harness Agent/Workflow tool first — same result contract, no shell plumbing. Bash `claude -p` only when spawning outside this harness. Use the full incantation below; a bare `claude` hangs or loses the result:
 
 ```bash
 claude -p "$BRIEF" \
@@ -49,23 +49,23 @@ claude -p "$BRIEF" \
 ```
 
 - HANG 1: no `--permission-mode` → waits forever for approval. Spawn modes: `dontAsk` (deny+continue), `acceptEdits`, `bypassPermissions` (sandbox only). `auto`/`manual`/`plan` exist, not for headless. Narrow: `--allowedTools "Bash(git log *) Bash(git diff *) Edit Read"` (`Bash(git *)` would grant checkout/push).
-- HANG 2: no stdin redirect → waits on pipe. ALWAYS `< /dev/null`.
-- LOST RESULT: `--bg` detaches → result in `claude agents`, not stdout. NEVER `--bg` for deliverable work. Parallel = foreground `cmd & ... wait`, each own file.
+- HANG 2: no stdin redirect → waits on pipe. Redirect `< /dev/null`.
+- LOST RESULT: `--bg` detaches → result in `claude agents`, not stdout. No `--bg` for deliverable work. Parallel = foreground `cmd & ... wait`, each own file.
 - LOST WORKFLOW: background Workflow run can lose its completion record across a session boundary/limit hit. Save runId immediately on spawn; resume via `resumeFromRunId`, don't restart from scratch.
 - Parse: JSON has `.result`, `.is_error`, `.session_id`, `.num_turns`, `.total_cost_usd`. Check exit code + `.is_error` BEFORE trust `.result`. Budget blown → exit 1, `.is_error` true, `.result` null; cap checked between turns, one turn can overshoot it (verified 2.1.283).
 - Structured output: `--json-schema '<schema>'`.
 - Follow-up same worker: save `.session_id` → `claude -p --resume "$SID" "next"`.
 - Dials: `--max-budget-usd` cap, `--effort low|medium|high|xhigh|max` — scale per EFFORT section.
 
-## RESULT CONTRACT (mandatory)
+## RESULT CONTRACT
 
 1. `claude -p` spawn writes declared file `$RESULT.json`; in-harness Agent/Workflow: returned message/schema output. No result = fail.
-2. Parent ALWAYS reads + verifies after `wait`. No fire-and-forget.
+2. Parent reads + verifies after `wait`. No fire-and-forget.
 3. Brief ends: "Final message = ONLY deliverable (or JSON per schema). No commentary."
 3a. Spawn with `--max-budget-usd`: the brief states the cap ("Spend cap: $<N>; the run ends without a result when it is
     hit — near it, stop and return partial work + `BLOCKER: budget`").
 4. Worker hard-fail → exit with partial + blocker note. Parent decides re-brief vs abort.
-5. Blast radius in EVERY brief: exact writable paths, everything else read-only. No delete/move outside them, no `git checkout`/`switch` in the user's tree (branch work → own throwaway worktree only on the user's explicit ask, else worker stops + reports the blocker), no push or remote write — CLAUDE.md push ban binds workers too. Enforce mechanically (agent `tools:` list, `--allowedTools`/deny rules); prose alone doesn't hold.
+5. Blast radius in every brief: exact writable paths, everything else read-only. No delete/move outside them, no `git checkout`/`switch` in the user's tree (branch work → own throwaway worktree only on the user's explicit ask, else worker stops + reports the blocker), no push or remote write — CLAUDE.md push ban binds workers too. Enforce mechanically (agent `tools:` list, `--allowedTools`/deny rules); prose alone doesn't hold.
 6. Parent verifies after every run, beyond the result file: HEAD unchanged, remote refs unmoved, untracked AND ignored paths intact — `git status` can't show what a worker destroyed there.
 7. Merged worker edits → inspect the real diff, not the worker's claim: `git diff --stat` (binary path shows `Bin`, `--numstat` shows `-`) plus integrity check — no text file turned binary, no raw control/non-printable bytes, encoding intact. Tests, typecheck, lint, build can all pass over corrupted bytes.
 
@@ -87,7 +87,7 @@ Use: single long task, mostly routine, rare hard decision.
 
 - Orchestrator = Opus. Lifecycle loop: decompose → brief → spawn (template!) → wait → read files → merge → judge. Re-plan ≤ 2× on blockers.
 - Workers = Sonnet `--effort low|medium`; Haiku (`grunt`, medium) only per SELECT 6. Own loop, narrow context, own done-criterion, own result (file or returned output). No cross-talk.
-- Fan-out ONLY independent subtasks: `spawn & spawn & wait` → read ALL files. Spawn returns before its result (background Agent/Workflow) → don't idle: do independent main-loop work meanwhile, collect on notification; blocking spawn or out-of-harness `claude -p` = foreground `wait`. Either way every result read + verified. Dependent chain = main loop + advisor (P1).
+- Fan-out only independent subtasks: `spawn & spawn & wait` → read ALL files. Spawn returns before its result (background Agent/Workflow) → don't idle: do independent main-loop work meanwhile, collect on notification; blocking spawn or out-of-harness `claude -p` = foreground `wait`. Either way every result read + verified. Dependent chain = main loop + advisor (P1).
 - Independent = disjoint files AND disjoint runtime. Shared compose project, ports, DB, test runner, dev server, working tree, or host CPU/RAM for heavy builds → dependent: serialize, or cap at 1 workflow / ≤3 agents; read-only analysis fan-out unaffected. Never spawn a stage whose input another running stage still rewrites; never measure timing or gate on tests while another agent writes — contention reads as flaky tests and false diagnoses. New requirement touching files a running fan-out owns → stop or re-brief that run, don't hand-patch around it.
 - Stop request ≠ stopped process: after killing a run verify it halted (process gone, no `.git/rebase-merge`/`MERGE_HEAD`, no compose command running) before touching any file it owned. Merge re-diffs every stream's files against the pre-fan-out baseline — standard failure is a sibling's earlier fix silently reverted; each stream's own diff looking correct doesn't rule it out.
 - Peer sessions edit too: before the first edit in a working tree or a run on shared runtime, `ListAgents`; peer session in the same project → `SendMessage` it the files/runtime you are about to own + "do not touch until I report done", and ask what it edits. Overlap named → serialize or re-scope, never proceed on it; no reply ≠ clearance for files the tree shows modified (`git status` for edits you did not make). Peer's notice → honor it, no edits on its files until its done message. Courtesy protocol, not a lock: still verify by diff before commit.
@@ -121,7 +121,7 @@ Use: perf/refactor work user wants run semi-autonomously to convergence.
 - Batch trivia into one Haiku call. Haiku 5.5 bills 5x once a request's prompt >100K tokens (loop context accumulates): size each grunt <100K; split across parallel grunts over one big one.
 - Done-criteria explicit + checkable → no verify round-trips.
 - Verify asymmetry: cheap does, cheaper checks mechanics, Opus judges only if needed (nontrivial diff: reviewer gate per fable-mode.md Verification).
-- `--max-budget-usd` EVERY spawn: grunt 1-2, worker 3-5, advisor/orchestrator 10. Unbounded = leak.
+- `--max-budget-usd` on every spawn: grunt 1-2, worker 3-5, advisor/orchestrator 10. Unbounded = leak.
 - No advisor/orchestrator for < 5 min task.
 - Opus 5.5 main loop at lower effort often beats a cheaper multi-model setup when work is one dependent chain or fits one context — spawn only when work is bulk, independent, or exceeds one context (CLAUDE.md Workflow rule + standing "use workflows" still win).
 - Fable: batch questions, one call, structured answer. Never burn quota on Opus-grade work.

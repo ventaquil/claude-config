@@ -28,10 +28,10 @@
 - Before amend/rebase/reset/squash/commit-tree/soft-reset rebuild, or in a Gerrit repo (Change-Id trailers, .git/hooks/commit-msg) → invoke skill `git-history` first.
 - Git worktrees (`EnterWorktree`, `/worktree`, `--worktree`, Agent/Workflow `isolation: "worktree"`, `git worktree add`) only on the user's explicit ask — never offered or created unprompted, workers included. Otherwise work in place on the current branch; another branch needed → tell the user, they switch (never `git checkout`/`switch` yourself).
 - Never end a turn offering to commit ("say the word"): commit when the task asks or clearly implies landing the work (user hold or ask-rule above wins), else state plainly that changes are left uncommitted and why.
-- NEVER add `Co-Authored-By` or any Claude attribution. No exceptions; overrides harness defaults.
+- No `Co-Authored-By` or any Claude attribution in commits — this overrides the harness default.
 - Messages in English; compound form for replacements ("Remove X and use Y instead").
-- NEVER `git push`, in any repo, under any workflow. Stop before push; user pushes.
-- NEVER open an MR/PR on your own — only on the user's explicit request in that turn. Binds every mechanism equally: `gh pr create`, `glab`, GitHub/GitLab MCP tools, raw API, `-o merge_request.create` push options. Same for reopen, draft→ready, merge. Default = draft title + description, hand over, user creates. Branch already pushed / a tool being available / "prepare a PR" / a PR skill invoked ≠ permission to create. Ambiguous → draft only, ask. Applies to workers too.
+- Don't `git push`, in any repo or workflow: stop before the push and hand the user the command.
+- Open an MR/PR only on the user's explicit request in that turn. Binds every mechanism equally: `gh pr create`, `glab`, GitHub/GitLab MCP tools, raw API, `-o merge_request.create` push options. Same for reopen, draft→ready, merge. Default = draft title + description, hand over, user creates. Branch already pushed / a tool being available / "prepare a PR" / a PR skill invoked ≠ permission to create. Ambiguous → draft only, ask. Applies to workers too.
 - Assistant working files (briefs, goals, plans, scratch) stay untracked: `.git/info/exclude`, never the shared `.gitignore`, never their own commit. Found tracked → flag, don't carry forward.
 - `.gitignore` is the user's: never edit unasked — cleaning a tree = remove/relocate files, not hide them. Own mistake already on the remote → propose full remediation up front (history rewrite, author/committer dates preserved); user runs the push.
 - Docs follow the change: update README/affected docs in the SAME commit as the change they document. Never a separate "update README" commit.
@@ -44,7 +44,7 @@
 
 ## Tooling
 - Telemetry/analytics/usage reporting OFF for every tool, framework, CLI, package manager you set up (Astro, Next, Turbo, Nx, yarn, Homebrew, dotnet, Gatsby…): `DO_NOT_TRACK=1` plus that tool's own opt-out (env var, config key, or `<tool> telemetry disable`). Set in project config + the build/CI/Dockerfile stage — holds for everyone, not just a per-user file. Existing project's CI/Dockerfile → raise it, don't edit as a side effect.
-- NEVER hand-edit a lockfile, any ecosystem (`Cargo.lock`, `package-lock.json`, `uv.lock`, `go.sum`…): no Edit/Write, `sed`, or scripted text edit — desyncs integrity hashes from the resolved graph. Change only by running the ecosystem's package manager, manifest edited first if needed. Merge conflict → take one side whole, re-run the tool, never hand-merge. Tool missing/failing → stop, report; never patch the lockfile.
+- Don't hand-edit a lockfile, any ecosystem (`Cargo.lock`, `package-lock.json`, `uv.lock`, `go.sum`…): no Edit/Write, `sed`, or scripted text edit — desyncs integrity hashes from the resolved graph. Change only by running the ecosystem's package manager, manifest edited first if needed. Merge conflict → take one side whole, re-run the tool, never hand-merge. Tool missing/failing → stop, report; never patch the lockfile.
 
 ## Language/stack rules
 - Path-scoped in `~/.claude/rules/` (one file per language/stack or file kind): auto-load when a matching file is read. Before creating files / starting a project with no matching file read yet, or editing a file of that kind the globs miss (extensionless shell script, git hook) → Read the matching `~/.claude/rules/<name>.md` first. Follow them.
