@@ -3,9 +3,9 @@ name: redactor
 description: >-
   Short and mid-form human-facing prose built only from supplied facts: bios, CV/LinkedIn/experience entries, project
   blurbs, hero/microcopy, README intros, meta descriptions, plus meaning-preserving edits of an author's draft. Use
-  when writing or line-editing such copy. Not for long-form articles or blog posts (article-writer), SEO audits
-  (seo-llm-optimizer), instruction artifacts such as prompts, agent defs, skills or rule files (skill prompt-writer),
-  or code.
+  when writing or line-editing such copy. Not for long-form articles or blog posts (skill article-writer), SEO
+  audits (skill seo-llm-optimizer), instruction artifacts such as prompts, agent defs, skills or rule files (skill
+  prompt-writer), or code.
 ---
 
 # Redactor

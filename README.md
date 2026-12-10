@@ -7,9 +7,8 @@ and a minimal statusline. Files map 1:1 to `~/.claude/`.
 
 | Path                    | Purpose                                                                                                                                                                                         |
 |-------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `CLAUDE.md`             | Global instructions entry point — imports only `working-discipline.md` via `@`; points at `rules/`, `content-writing.md` and the on-demand skills                                               |
+| `CLAUDE.md`             | Global instructions entry point — imports only `working-discipline.md` via `@`; points at `rules/` and the on-demand skills                                                                     |
 | `working-discipline.md` | Working discipline: evidence before acting, scope, verification, autonomy, communication                                                                                                        |
-| `content-writing.md`    | Content-writing pipeline and rules (briefs, fact ownership); read on demand from `CLAUDE.md` before delegating long-form or short-form copy                                                     |
 | `rules/`                | Path-scoped rules (language stacks, `ci-workflows.md`, `doc-formats.md`, ...), loaded only when a matching file is read                                                                         |
 | `agents/`               | Named subagents, one file per agent                                                                                                                                                             |
 | `skills/`               | Skills, one directory per skill with a `SKILL.md` entry point; loaded on demand, including the delegation and history-rewrite rules `CLAUDE.md` points at                                       |
@@ -32,7 +31,7 @@ Check https://github.com/ventaquil/claude-config and install it in my config; ad
 Manual: copy (or symlink) the contents into `~/.claude/`:
 
 ```sh
-cp -r CLAUDE.md working-discipline.md content-writing.md rules agents skills statusline-command.sh ~/.claude/
+cp -r CLAUDE.md working-discipline.md rules agents skills statusline-command.sh ~/.claude/
 ```
 
 Upgrading from a copy that has `fable-mode.md`: delete `~/.claude/fable-mode.md` after copying — it is now
@@ -47,6 +46,10 @@ Delete `~/.claude/agents/prompt-writer.md` as well: it is now a skill in `skills
 
 Upgrading from a copy that has `model-delegation.md`: delete `~/.claude/model-delegation.md` after copying — its rules
 now live in `skills/delegation/SKILL.md`.
+
+Upgrading from a copy that has `content-writing.md`: delete `~/.claude/content-writing.md` and the agent files
+`~/.claude/agents/{redactor,article-writer,seo-llm-optimizer}.md` after copying. They are now skills in `skills/`, and
+`cp` does not remove the old files, so the stale agents would stay registered.
 
 The statusline needs a `statusLine` block in `~/.claude/settings.json` (not tracked here — machine-specific):
 

@@ -10,9 +10,8 @@
 - Every worker brief carries goal, reason, writable paths, done-criterion and the blast-radius rules (skill `delegation` RESULT CONTRACT).
 
 ## Content writing
-- Blog posts, articles, long-form human-facing docs: draft with `article-writer`, then audit with `seo-llm-optimizer` (pipeline in content-writing.md).
+- Blog posts, articles, long-form human-facing docs: skill `article-writer` (pipeline, fact ownership), then audit with skill `seo-llm-optimizer`.
 - Short/mid-form copy (bio, experience entries, blurbs, hero, meta, README intro): skill `redactor`.
-- Before delegating or drafting any blog/article/long-form doc or short-form copy → Read `~/.claude/content-writing.md` and follow it exactly (pipeline, brief contents, fact-ownership rules).
 
 ## Decision records
 - Repo has ADR dir (probe list: `~/.claude/skills/adr/SKILL.md` step 1) → before changing an area, grep its ADRs covering that area.

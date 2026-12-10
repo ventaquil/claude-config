@@ -23,8 +23,6 @@ A subagent is defined by a boundary the main loop can't give itself; planning, i
 
 Task-specific agents (named, `~/.claude/agents/`, call via Agent tool subagent_type):
 
-- `article-writer` (Opus high, edits): long-form technical/SEO article authoring from topic brief + project source material. → content drafting/rewrite tasks.
-- `seo-llm-optimizer` (Opus medium, read-only default/AUDIT, edits only on explicit APPLY): SEO + AI-citability audit of an existing draft. → post-draft review before publication.
 - `defensive-programmer` (Opus high, read-only; Bash only for failure-injection probes in a scratch dir): on-demand failure-mode/hardening audit — resource exhaustion (disk/ENOSPC, fds, memory), partial writes + crash consistency, timeouts/retries, partial failure + cleanup, signals, races, time/numeric/text/input/env edge cases, error propagation; likelihood×impact-ranked findings + minimal patches + considered-not-worth-handling list, never edits. → explicit user ask only, never a default pipeline step; fixes stay in the main loop, applied-patch check to `checker`, security to /security-review.
 
 Converge-to-done work (perf/refactor run semi-autonomously) stays in the main loop: fix the done-criterion first (test, command, measurement), iterate against it, commit atomically per verified iteration; 3 rounds without progress → /unstick, then report. `worker` only for bulk/independent edits inside an iteration, `lab` for measurements; close with one `checker` run against the user's request + done-criteria.
