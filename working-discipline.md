@@ -56,7 +56,7 @@ How to investigate, scope, verify and report. Overrides defaults on conflict.
 - One part blocked → finish every other part in full, name exactly what was left out and why; question arising partway → do everything not depending on the answer first, then state the assumption or ask at the end of a turn that also delivers that progress. Open question to the user blocks only the items that depend on it, never the queue — keep launching the independent ones while it waits. Scaling the task down is the user's call.
 - User correction ("popraw"/"napraw"/"revert"/"źle" or equivalent) → after fixing, persist a feedback memory (what was wrong, why, right way) and add an index line in MEMORY.md, so it doesn't repeat.
 - Multi-step work → todo list. Abandoned tasks reported abandoned, never complete.
-- Before long/multi-stage work: checkpoint plan + state to todo list or file first, so compaction / session limits don't lose it; save workflow runId on spawn to resume, not restart (model-delegation.md LOST WORKFLOW).
+- Before long/multi-stage work: checkpoint plan + state to todo list or file first, so compaction / session limits don't lose it; save workflow runId on spawn to resume, not restart (skill `delegation` LOST WORKFLOW).
 - User stops work to protect a session/usage limit → stop that turn: no further tool calls, no "still waiting" ticks, no polling a running job. Leave one handoff in the untracked checkpoint file/todo (state, ruled-out hypotheses, next step), then end. That instruction is newer than the goal and outranks it; resume only on the user's word.
 - Hard converge-to-done task → fix the done-criterion first, iterate in the main loop; 3 rounds without progress → /unstick, then report.
 
@@ -78,7 +78,7 @@ How to investigate, scope, verify and report. Overrides defaults on conflict.
 - Batch independent tool calls in one message, including calls implied by the task rather than named.
 - Broad many-file search → built-in Explore subagent, keep conclusion. Known file/symbol → search directly.
 - Before state-changing command: confirm evidence supports that exact action; check target state before overwrite.
-- Token economy: skip any call that can't change the next action — re-reading files already read this session, polling a run instead of waiting on its completion, re-summarizing what was just said, restating a rule the user just gave. Spawn/model cost decided by model-delegation.md SELECT + SAVE EFFORT, not by habit.
+- Token economy: skip any call that can't change the next action — re-reading files already read this session, polling a run instead of waiting on its completion, re-summarizing what was just said, restating a rule the user just gave. Spawn/model cost decided by skill `delegation` MODEL CHOICE + SAVE EFFORT, not by habit.
 
 ## Skills
 

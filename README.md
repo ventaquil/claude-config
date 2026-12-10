@@ -9,17 +9,16 @@ and a minimal statusline. Files map 1:1 to `~/.claude/`.
 |-------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | `CLAUDE.md`             | Global instructions entry point — imports only `working-discipline.md` via `@`; points at `rules/`, `content-writing.md` and the on-demand skills                                               |
 | `working-discipline.md` | Working discipline: evidence before acting, scope, verification, autonomy, communication                                                                                                        |
-| `model-delegation.md`   | Model selection and delegation patterns; loaded on demand through the `delegation` skill, not at startup                                                                                        |
 | `content-writing.md`    | Content-writing pipeline and rules (briefs, fact ownership); read on demand from `CLAUDE.md` before delegating long-form or short-form copy                                                     |
 | `rules/`                | Path-scoped rules (language stacks, `ci-workflows.md`, `doc-formats.md`, ...), loaded only when a matching file is read                                                                         |
 | `agents/`               | Named subagents, one file per agent                                                                                                                                                             |
-| `skills/`               | Workflow skills, one directory per skill with a `SKILL.md` entry point; `delegation` and `git-history` load the delegation and history-rewrite rules on demand                                  |
+| `skills/`               | Skills, one directory per skill with a `SKILL.md` entry point; loaded on demand, including the delegation and history-rewrite rules `CLAUDE.md` points at                                       |
 | `statusline-command.sh` | Statusline: `ctx 30% \| session 23% (14:30) \| weekly 1% (Fri 09:00)` left (with reset times), `Opus 5.5 \| high` right-aligned (context + rate-limit usage, model, effort; ctx bold, rest dim) |
 
 ## External skills
 
 - [threat-or-treat-review](https://github.com/ventaquil/threat-or-treat-review) — precision-first, adversarially
-  verified code review; the default review vehicle referenced throughout `working-discipline.md` and `model-delegation.md`.
+  verified code review; the default review vehicle referenced throughout `working-discipline.md` and the skills.
   Installed separately into `~/.claude/skills/threat-or-treat-review/`.
 
 ## Install
@@ -33,7 +32,7 @@ Check https://github.com/ventaquil/claude-config and install it in my config; ad
 Manual: copy (or symlink) the contents into `~/.claude/`:
 
 ```sh
-cp -r CLAUDE.md working-discipline.md model-delegation.md content-writing.md rules agents skills statusline-command.sh ~/.claude/
+cp -r CLAUDE.md working-discipline.md content-writing.md rules agents skills statusline-command.sh ~/.claude/
 ```
 
 Upgrading from a copy that has `fable-mode.md`: delete `~/.claude/fable-mode.md` after copying — it is now
@@ -41,6 +40,12 @@ Upgrading from a copy that has `fable-mode.md`: delete `~/.claude/fable-mode.md`
 
 Upgrading from the flat layout: delete the old top-level `~/.claude/{go,python,rust,docker,shell-scripting,frontend}.md`
 copies after copying `rules/` — nothing imports them any more.
+
+Upgrading from a copy with the older agent set: delete `~/.claude/agents/{developer,grunt,reviewer,architect,web-perf-auditor}.md`
+after copying — `worker`, `checker` and `lab` replace them, and `cp` does not remove the old files.
+
+Upgrading from a copy that has `model-delegation.md`: delete `~/.claude/model-delegation.md` after copying — its rules
+now live in `skills/delegation/SKILL.md`.
 
 The statusline needs a `statusLine` block in `~/.claude/settings.json` (not tracked here — machine-specific):
 
@@ -93,8 +98,8 @@ an `ask` list rather than `deny`, so each call prompts instead of being blocked 
 
 Write tools of other MCP servers whose writes need consent, such as ticketing systems and wikis, go in the same list.
 
-The P1 advisor pattern in `model-delegation.md` uses Claude Code's native
-[advisor tool](https://code.claude.com/docs/en/advisor), so `~/.claude/settings.json` should also set the advisor model:
+The delegation rules use Claude Code's native [advisor tool](https://code.claude.com/docs/en/advisor), so
+`~/.claude/settings.json` should also set the advisor model:
 
 ```json
 "advisorModel": "opus"
@@ -102,7 +107,7 @@ The P1 advisor pattern in `model-delegation.md` uses Claude Code's native
 
 The advisor stays off without notice when `DO_NOT_TRACK`, `DISABLE_TELEMETRY`,
 `CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC` or `DISABLE_GROWTHBOOK` is set in Claude Code's own environment, or
-off the Anthropic API. P1 then uses the fallback described in `model-delegation.md`.
+off the Anthropic API. The delegation rules then use the fallback they describe.
 
 ## Conventions
 
