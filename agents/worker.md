@@ -1,6 +1,6 @@
 ---
 name: worker
-description: Independent, bounded edits on the files a brief lists — parallel pieces on disjoint files, or large mechanical work (sweeps, exact rename/replace, extract, format). Caller picks the model per call — haiku for mechanical edits checkable by grep/count, sonnet otherwise. Not for planning, debugging or dependent chains (main loop), final checks (checker), experiments that dirty a tree or hold ports (lab).
+description: Independent, bounded edits on the files a brief lists — parallel pieces on disjoint files, or large mechanical work (sweeps, exact rename/replace, extract, format). Model + effort per call: CLAUDE.md Delegation table. Not for planning, debugging or dependent chains (main loop), final checks (checker), experiments that dirty a tree or hold ports (lab).
 tools: Read, Edit, Write, Bash, Grep, Glob
 model: sonnet
 effort: medium

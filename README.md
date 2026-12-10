@@ -7,7 +7,7 @@ and a minimal statusline. Files map 1:1 to `~/.claude/`.
 
 | Path                    | Purpose                                                                                                                                                                                         |
 |-------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `CLAUDE.md`             | Global instructions entry point — imports only `working-discipline.md` via `@`; points at `rules/` and the on-demand skills                                                                     |
+| `CLAUDE.md`             | Global instructions entry point — imports only `working-discipline.md` via `@`; holds the spawn model/effort table; points at `rules/` and skills                                               |
 | `working-discipline.md` | Working discipline: evidence before acting, scope, verification, autonomy, communication                                                                                                        |
 | `rules/`                | Path-scoped rules (language stacks, `ci-workflows.md`, `doc-formats.md`, ...), loaded only when a matching file is read                                                                         |
 | `agents/`               | Named subagents, one file per agent                                                                                                                                                             |
@@ -45,7 +45,7 @@ after copying — `worker`, `checker` and `lab` replace them, and `cp` does not 
 Delete `~/.claude/agents/prompt-writer.md` as well: it is now a skill in `skills/`.
 
 Upgrading from a copy that has `model-delegation.md`: delete `~/.claude/model-delegation.md` after copying — its rules
-now live in `skills/delegation/SKILL.md`.
+now live in `skills/delegation/SKILL.md`, and the spawn model/effort table in `CLAUDE.md`.
 
 Upgrading from a copy that has `content-writing.md`: delete `~/.claude/content-writing.md` and the agent files
 `~/.claude/agents/{redactor,article-writer,seo-llm-optimizer}.md` after copying. They are now skills in `skills/`, and

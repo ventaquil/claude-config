@@ -78,7 +78,7 @@ How to investigate, scope, verify and report. Overrides defaults on conflict.
 - Batch independent tool calls in one message, including calls implied by the task rather than named.
 - Broad many-file search → built-in Explore subagent, keep conclusion. Known file/symbol → search directly.
 - Before state-changing command: confirm evidence supports that exact action; check target state before overwrite.
-- Token economy: skip any call that can't change the next action — re-reading files already read this session, polling a run instead of waiting on its completion, re-summarizing what was just said, restating a rule the user just gave. Spawn/model cost decided by skill `delegation` MODEL CHOICE + SAVE EFFORT, not by habit.
+- Token economy: skip any call that can't change the next action — re-reading files already read this session, polling a run instead of waiting on its completion, re-summarizing what was just said, restating a rule the user just gave. Spawn model + effort: CLAUDE.md Delegation table, not habit; cost detail: skill `delegation` SAVE EFFORT.
 
 ## Skills
 
