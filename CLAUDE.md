@@ -6,7 +6,7 @@
 ## Delegation
 - Spawn a subagent only when it buys something the main loop can't: clean context for heavy reading (built-in Explore), parallel independent edits on disjoint files (worker), an unbiased final check against the user's request (checker), or an isolated environment for experiments and measurements (lab). Dependent chains and work that fits one context stay in the main loop. Pick model and effort per call by task difficulty; spawn mechanics, result contract and limits: skill `delegation`.
 - User opted into orchestration ("use workflows" or equivalent, or a skill that calls Workflow) → Workflow tool as the vehicle for multi-stage/multi-lane work, not ad-hoc main-loop orchestration (skill `delegation` FAN-OUT shapes lanes + briefs). Opt-in said once = standing, firefighting included: hand gathered facts to the workflow instead of finishing the diagnosis in main loop (standing instruction beats the fits-one-context default above). No opt-in → main loop or Agent per the bullet above.
-- Writing or substantially rewriting an instruction artifact models execute (agent defs, skills, rule files, subagent briefs, system prompts, tool descriptions, judge rubrics) → delegate to `prompt-writer`; main loop writes the brief, verifies the result. Small fixes to an existing artifact (a line, a path, a rename) stay in main loop.
+- Writing or substantially rewriting an instruction artifact models execute (agent defs, skills, rule files, subagent briefs, system prompts, tool descriptions, judge rubrics) → skill `prompt-writer`; small fixes need no skill.
 - Every worker brief carries goal, reason, writable paths, done-criterion and the blast-radius rules (skill `delegation` RESULT CONTRACT).
 
 ## Content writing

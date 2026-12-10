@@ -5,7 +5,7 @@ description: >-
   per call, advisor use, fan-out limits, claude -p spawn mechanics, result contract, blast radius. Use when choosing a
   model or effort for a spawn, writing a claude -p spawn or worker brief, fanning out, or when the user says delegate,
   parallelize, fan out or use workflows. Not for work that stays in the main loop (planning, implementation,
-  debugging, dependent chains) or for writing instruction artifacts (prompt-writer).
+  debugging, dependent chains) or for writing instruction artifacts (skill prompt-writer).
 ---
 
 # Delegation
@@ -25,7 +25,6 @@ Task-specific agents (named, `~/.claude/agents/`, call via Agent tool subagent_t
 
 - `article-writer` (Opus high, edits): long-form technical/SEO article authoring from topic brief + project source material. → content drafting/rewrite tasks.
 - `seo-llm-optimizer` (Opus medium, read-only default/AUDIT, edits only on explicit APPLY): SEO + AI-citability audit of an existing draft. → post-draft review before publication.
-- `prompt-writer` (Opus high, edits): authors LLM-facing artifacts — system prompts, agent defs, SKILL.md, rule files, subagent briefs, tool descriptions, few-shot sets, judge rubrics; grounds in sibling artifacts, adapts wording to the target model/effort's failure modes, BLOCKER instead of inventing. → instruction/prompt authoring + rewrite tasks.
 - `redactor` (Opus medium, edits): short/mid-form human-facing prose from supplied facts — bios, experience entries, project blurbs, hero/microcopy, meta descriptions, CV/LinkedIn entries; meaning-preserving draft edits; numbered questions instead of invented facts (`QUESTIONS` in brief = questions only). → short-form copy tasks; long-form goes to `article-writer`.
 - `defensive-programmer` (Opus high, read-only; Bash only for failure-injection probes in a scratch dir): on-demand failure-mode/hardening audit — resource exhaustion (disk/ENOSPC, fds, memory), partial writes + crash consistency, timeouts/retries, partial failure + cleanup, signals, races, time/numeric/text/input/env edge cases, error propagation; likelihood×impact-ranked findings + minimal patches + considered-not-worth-handling list, never edits. → explicit user ask only, never a default pipeline step; fixes stay in the main loop, applied-patch check to `checker`, security to /security-review.
 

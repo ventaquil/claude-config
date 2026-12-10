@@ -43,6 +43,7 @@ copies after copying `rules/` — nothing imports them any more.
 
 Upgrading from a copy with the older agent set: delete `~/.claude/agents/{developer,grunt,reviewer,architect,web-perf-auditor}.md`
 after copying — `worker`, `checker` and `lab` replace them, and `cp` does not remove the old files.
+Delete `~/.claude/agents/prompt-writer.md` as well: it is now a skill in `skills/`.
 
 Upgrading from a copy that has `model-delegation.md`: delete `~/.claude/model-delegation.md` after copying — its rules
 now live in `skills/delegation/SKILL.md`.

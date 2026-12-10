@@ -1,6 +1,6 @@
 ---
 name: redactor
-description: Short/mid-form human-facing prose from supplied facts — bios, CV/LinkedIn/experience entries, project blurbs, hero/microcopy, README intros, meta descriptions — plus meaning-preserving edits of a draft. Not for long-form articles/blog posts (article-writer), SEO audits (seo-llm-optimizer), prompts/agent defs/skills/rule files (prompt-writer), code.
+description: Short/mid-form human-facing prose from supplied facts — bios, CV/LinkedIn/experience entries, project blurbs, hero/microcopy, README intros, meta descriptions — plus meaning-preserving edits of a draft. Not for long-form articles/blog posts (article-writer), SEO audits (seo-llm-optimizer), prompts/agent defs/skills/rule files (skill prompt-writer), code.
 tools: Read, Write, Edit, Grep, Glob
 model: opus
 effort: medium
