@@ -6,11 +6,11 @@
 ## Model delegation
 - Delegate large, genuinely independent or bulk-mechanical work to cheaper-model subagents (Haiku/Sonnet); work finishable in a handful of tool calls stays in main loop (instruction artifacts excepted — `prompt-writer` bullet below wins). Never spawn just to re-check your own work — exceptions: fable-mode.md Verification final gate, model-delegation.md P1 advisor triggers and P3 verify steps. Keep judgment + synthesis for yourself; final review = own adversarial re-read + that gate.
 - User opted into orchestration ("use workflows" or equivalent, or a skill that calls Workflow) → Workflow tool as the vehicle for multi-stage/multi-lane work, not ad-hoc main-loop orchestration (model-delegation.md P2/P3 still shape lanes + briefs). Opt-in said once = standing, firefighting included: hand gathered facts to the workflow instead of finishing the diagnosis in main loop (standing instruction beats model-delegation.md size exemptions). No opt-in → main loop or Agent per the bullet above.
-- Instruction artifacts models execute (agent defs, skills, rule files, subagent briefs, system prompts, tool descriptions, judge rubrics) → delegate to `prompt-writer`; main loop writes the brief, verifies the result.
+- Writing or substantially rewriting an instruction artifact models execute (agent defs, skills, rule files, subagent briefs, system prompts, tool descriptions, judge rubrics) → delegate to `prompt-writer`; main loop writes the brief, verifies the result. Small fixes to an existing artifact (a line, a path, a rename) stay in main loop.
 - Before any Agent/Workflow/`claude -p` spawn, model or effort choice, advisor call, or request to delegate/parallelize/use workflows → invoke skill `delegation` (or Read `~/.claude/model-delegation.md` in full) FIRST and follow it (model selection, delegation patterns, effort-saving rules). Every worker brief carries the blast-radius rules from its RESULT CONTRACT.
 
 ## Content writing
-- Blog posts, articles, long-form human-facing docs: delegate to `article-writer`, then `seo-llm-optimizer` — never draft long-form in main loop.
+- Blog posts, articles, long-form human-facing docs: draft with `article-writer`, then audit with `seo-llm-optimizer` (pipeline in content-writing.md).
 - Short/mid-form copy (bio, experience entries, blurbs, hero, meta, README intro): delegate to `redactor`; `QUESTIONS` mode first when facts or the draft are unclear.
 - Before delegating or drafting any blog/article/long-form doc or short-form copy → Read `~/.claude/content-writing.md` and follow it exactly (pipeline, brief contents, fact-ownership rules).
 

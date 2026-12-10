@@ -10,6 +10,6 @@ Scope: blog posts, articles, long-form human-facing docs. Agents live in `~/.cla
 ## Rules
 - Invoking project's CLAUDE.md + its `context/`-style rule files are the source of truth for facts, structure, tone. Agents defer to them; global defaults fill gaps only.
 - Missing fact → agent returns `BLOCKER`; ask the user. Never invent facts, numbers, sources, quotes, config values.
-- Main loop: write the brief and verify the result; do not draft long-form content yourself.
+- Main loop: write the brief and verify the result.
 - Optimizer recommends factual changes, never makes them — only `article-writer` or the user adds facts.
 - Re-audit after applying substantive rewrites; max 2 rounds, then hand back to the user.
