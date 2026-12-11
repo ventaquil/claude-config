@@ -118,4 +118,4 @@ claude -p "$BRIEF" \
 - Opus 5.5 main loop at lower effort often beats a cheaper multi-model setup when work is one dependent chain or fits one context — spawn only when work is bulk, independent, or exceeds one context (CLAUDE.md Workflow rule + standing "use workflows" still win).
 - Fable: batch questions, one call, structured answer. Never burn quota on Opus-grade work.
 - Fable brief phrasing avoids safeguard false positives (refusal = lost result): "any bugs here?" not "does this compile?"; obscure language → attach its docs; no base64 tool output in brief or context.
-- Review/audit task → threat-or-treat-review skill by default: fan out per concern area (FAN-OUT), adversarial confirm/refute before reporting a finding.
+- Review/audit task → threat-or-treat-review skill by default; adversarial confirm/refute before reporting a finding. Fan out per concern area (FAN-OUT) only when the scope splits into independent areas each large enough to repay a spawn (WHEN TO SPAWN); otherwise review in the main loop. A standing "use workflows" opt-in still wins (CLAUDE.md Delegation).
